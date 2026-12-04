@@ -26,7 +26,7 @@ Each requirement has its own page (4 requirements):
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
 - [[DRS-REQ-003]]: Gitflow base branches (Implemented)
-- [[DRS-REQ-004]]: Wiki standard conformance (Planned)
+- [[DRS-REQ-004]]: Wiki standard conformance (Implemented)
 
 ---
 

@@ -31,4 +31,4 @@ Test ([[T-004]]).
 
 ## RTM Status
 
-Planned
+Implemented

@@ -9,7 +9,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-001]] | Consumer kit pin | Implemented | [[T-001]] |
 | [[DRS-REQ-002]] | Generated wiki | Implemented | [[T-002]] |
 | [[DRS-REQ-003]] | Gitflow base branches | Implemented | [[T-003]] |
-| [[DRS-REQ-004]] | Wiki standard conformance | Planned | [[T-004]] |
+| [[DRS-REQ-004]] | Wiki standard conformance | Implemented | [[T-004]] |
 
 ---
 
