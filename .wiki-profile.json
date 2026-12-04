@@ -1,0 +1,29 @@
+{
+  "schema": "rsr/wiki-profile@2",
+  "scopes": [
+    {
+      "scope": "software",
+      "directory": "requirements",
+      "idPrefix": "DRS-REQ",
+      "sections": [
+        "Status",
+        "Statement",
+        "Rationale",
+        "Acceptance Criteria",
+        "Verification",
+        "TestID",
+        "CodeRef",
+        "RTM Status"
+      ]
+    },
+    {
+      "scope": "test",
+      "directory": "tests",
+      "idPrefix": "T",
+      "sections": [
+        "Stimulus",
+        "Required observation"
+      ]
+    }
+  ]
+}
