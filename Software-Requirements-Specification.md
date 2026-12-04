@@ -14,19 +14,32 @@ recorded with the same run, on one time base.
 
 The requirements of the station itself follow from the design pass
 ([#1](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/1)).
-This first revision holds only the repository standard that every ecosystem
+[[DRS-REQ-001]] to [[DRS-REQ-004]] hold the repository standard that every ecosystem
 member meets
 ([#2](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/2),
-[[ADR-0001]]).
+[[ADR-0001]]). [[DRS-REQ-005]] to [[DRS-REQ-016]] hold what the design pass fixes
+([[ADR-0002]] to [[ADR-0015]]).
 
 ---
 
-Each requirement has its own page (4 requirements):
+Each requirement has its own page (16 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
 - [[DRS-REQ-003]]: Gitflow base branches (Implemented)
 - [[DRS-REQ-004]]: Wiki standard conformance (Implemented)
+- [[DRS-REQ-005]]: Station TDMS file (Planned)
+- [[DRS-REQ-006]]: DETT decoding (Planned)
+- [[DRS-REQ-007]]: Shared time axis (Planned)
+- [[DRS-REQ-008]]: UTC offset of text exports (Planned)
+- [[DRS-REQ-009]]: Trace files and the DETT pair (Planned)
+- [[DRS-REQ-010]]: Markers on the time axis (Planned)
+- [[DRS-REQ-011]]: Uniform hardware curves (Planned)
+- [[DRS-REQ-012]]: Event rates in 1 ms bins (Planned)
+- [[DRS-REQ-013]]: Spans, overflow and timing limits (Planned)
+- [[DRS-REQ-014]]: Run folders stay unchanged (Planned)
+- [[DRS-REQ-015]]: Frame at the cursor (Planned)
+- [[DRS-REQ-016]]: No capture data in the repository (Planned)
 
 ---
 
