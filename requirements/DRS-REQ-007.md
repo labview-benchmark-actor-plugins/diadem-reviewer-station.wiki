@@ -29,8 +29,8 @@ Test ([[T-007]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0004-dett-reference-time-base.md
+src/convert.mjs; src/tdms-writer.mjs; src/synthetic-run.mjs; bin/drs-convert.mjs; test/convert.test.mjs; docs/architecture/adr/ADR-0004-dett-reference-time-base.md
 
 ## RTM Status
 
-Planned
+Implemented
