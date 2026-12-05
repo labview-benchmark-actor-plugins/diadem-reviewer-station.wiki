@@ -28,7 +28,7 @@ Test ([[T-019]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0017-license-holders-through-lba.md; docs/architecture/diadem-python-integration.md
+diadem-support.json; diadem-support.schema.json; src/diadem-support.mjs; tools/diadem-registration.ps1; test/diadem-support.test.mjs; docs/architecture/adr/ADR-0017-license-holders-through-lba.md; docs/architecture/diadem-python-integration.md
 
 ## RTM Status
 
