@@ -31,7 +31,7 @@ Test ([[T-023]]), and Demonstration (the operator's acceptance run).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md
+docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md; src/correlate.mjs; test/correlate.test.mjs
 
 ## RTM Status
 
