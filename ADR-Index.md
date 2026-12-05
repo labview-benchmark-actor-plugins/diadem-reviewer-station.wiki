@@ -26,6 +26,7 @@
 | [[ADR-0016]] | Stay beside LBA's reviewer station, not inside its sign-off gate | Accepted | none (scope) |
 | [[ADR-0017]] | Run the station on each DIAdem license holder's machine, started from LBA | Proposed | [[DRS-REQ-018]], [[DRS-REQ-019]], [[DRS-REQ-022]] |
 | [[ADR-0018]] | Review the ecosystem's requirements and API confidence in DIAdem | Proposed | [[DRS-REQ-020]], [[DRS-REQ-021]], [[DRS-REQ-022]] |
+| [[ADR-0019]] | The frame correlator in DIAdem | Proposed | [[DRS-REQ-023]] |
 
 ---
 
@@ -51,4 +52,5 @@ Generated from [docs/architecture/adr/README.md](https://github.com/labview-benc
 - [[ADR-0016]]
 - [[ADR-0017]]
 - [[ADR-0018]]
+- [[ADR-0019]]
 <!-- /sections -->

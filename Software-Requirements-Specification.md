@@ -18,14 +18,14 @@ The requirements of the station itself follow from the design pass
 member meets
 ([#2](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/2),
 [[ADR-0001]]). [[DRS-REQ-005]] to [[DRS-REQ-016]] hold what the design pass fixes
-([[ADR-0002]] to [[ADR-0015]]). [[DRS-REQ-018]] to [[DRS-REQ-022]] hold the station's part of the
+([[ADR-0002]] to [[ADR-0015]]). [[DRS-REQ-018]] to [[DRS-REQ-023]] hold the station's part of the
 ecosystem's DIAdem adoption, under the operator's grant G25 ([[ADR-0017]],
-[[ADR-0018]]). DRS-REQ-017 is reserved by
+[[ADR-0018]], [[ADR-0019]]). DRS-REQ-017 is reserved by
 [#28](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/28).
 
 ---
 
-Each requirement has its own page (21 requirements):
+Each requirement has its own page (22 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
@@ -48,6 +48,7 @@ Each requirement has its own page (21 requirements):
 - [[DRS-REQ-020]]: Ecosystem requirements snapshot to TDMS (Planned)
 - [[DRS-REQ-021]]: Ecosystem Review layout (Planned)
 - [[DRS-REQ-022]]: Snapshot entry from LBA (Planned)
+- [[DRS-REQ-023]]: Frame correlator (Planned)
 
 ---
 
