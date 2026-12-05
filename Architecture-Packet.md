@@ -200,6 +200,13 @@ The decisions are the ADR register ([[ADR-Index]]).
 | [[ADR-0015]] | [[DRS-REQ-016]] |
 | [[ADR-0016]] | none (scope) |
 
+## 5. Reference material
+
+- DIAdem and Python ([[DIAdem-Python-Integration]]): what NI documents about
+  running Python in DIAdem (supported versions, how DIAdem chooses its Python,
+  script behaviour, Python Graphic, Python SUD, debugging, troubleshooting),
+  with sources, and what it means for the station.
+
 ---
 
 Generated from [docs/architecture/overview.md](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/blob/develop/docs/architecture/overview.md) on `develop`. Edit the source in the repository, not this page.

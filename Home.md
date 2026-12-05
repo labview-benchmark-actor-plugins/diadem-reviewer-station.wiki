@@ -13,9 +13,14 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 - [[Architecture-Packet]]: the architecture description; 16 decisions in [[ADR-Index]].
 - [[Test-Plan]]: 16 test items, one stub page each under `tests/`.
 
+## Architecture
+
+- [[DIAdem-Python-Integration]]: DIAdem and Python — reference for the station
+
 <!-- sections -->
 - [[ADR-Index]]
 - [[Architecture-Packet]]
+- [[DIAdem-Python-Integration]]
 - [[Requirements-Traceability-Matrix]]
 - [[Software-Requirements-Specification]]
 - [[Test-Plan]]
