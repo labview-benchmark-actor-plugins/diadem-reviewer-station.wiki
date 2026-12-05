@@ -29,7 +29,7 @@ Each requirement has its own page (16 requirements):
 - [[DRS-REQ-003]]: Gitflow base branches (Implemented)
 - [[DRS-REQ-004]]: Wiki standard conformance (Implemented)
 - [[DRS-REQ-005]]: Station TDMS file (Planned)
-- [[DRS-REQ-006]]: DETT decoding (Planned)
+- [[DRS-REQ-006]]: DETT decoding (Implemented)
 - [[DRS-REQ-007]]: Shared time axis (Planned)
 - [[DRS-REQ-008]]: UTC offset of text exports (Planned)
 - [[DRS-REQ-009]]: Trace files and the DETT pair (Planned)

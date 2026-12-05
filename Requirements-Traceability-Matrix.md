@@ -11,7 +11,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-003]] | Gitflow base branches | Implemented | [[T-003]] |
 | [[DRS-REQ-004]] | Wiki standard conformance | Implemented | [[T-004]] |
 | [[DRS-REQ-005]] | Station TDMS file | Planned | [[T-005]] |
-| [[DRS-REQ-006]] | DETT decoding | Planned | [[T-006]] |
+| [[DRS-REQ-006]] | DETT decoding | Implemented | [[T-006]] |
 | [[DRS-REQ-007]] | Shared time axis | Planned | [[T-007]] |
 | [[DRS-REQ-008]] | UTC offset of text exports | Planned | [[T-008]] |
 | [[DRS-REQ-009]] | Trace files and the DETT pair | Planned | [[T-009]] |

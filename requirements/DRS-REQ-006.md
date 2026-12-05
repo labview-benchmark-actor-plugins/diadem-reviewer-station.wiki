@@ -28,8 +28,8 @@ Test ([[T-006]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0003-converter-in-node-reusing-lba-dett-reader.md; docs/architecture/adr/ADR-0013-where-it-runs.md
+vendor/lba-dett/nrbf.mjs; vendor/lba-dett/dett-events.mjs; vendor/lba-dett/VENDORED.md; src/dett.mjs; bin/drs-convert.mjs; test/dett-public-trace.test.mjs; test/lba-public-trace.mjs; test/vendored.test.mjs; .github/workflows/tests.yml
 
 ## RTM Status
 
-Planned
+Implemented
