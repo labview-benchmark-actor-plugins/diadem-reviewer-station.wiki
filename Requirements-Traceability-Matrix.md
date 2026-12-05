@@ -13,8 +13,8 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-005]] | Station TDMS file | Partial | [[T-005]] |
 | [[DRS-REQ-006]] | DETT decoding | Implemented | [[T-006]] |
 | [[DRS-REQ-007]] | Shared time axis | Implemented | [[T-007]] |
-| [[DRS-REQ-008]] | UTC offset of text exports | Planned | [[T-008]] |
-| [[DRS-REQ-009]] | Trace files and the DETT pair | Planned | [[T-009]] |
+| [[DRS-REQ-008]] | UTC offset of text exports | Implemented | [[T-008]] |
+| [[DRS-REQ-009]] | Trace files and the DETT pair | Implemented | [[T-009]] |
 | [[DRS-REQ-010]] | Markers on the time axis | Implemented | [[T-010]] |
 | [[DRS-REQ-011]] | Uniform hardware curves | Implemented | [[T-011]] |
 | [[DRS-REQ-012]] | Event rates in 1 ms bins | Implemented | [[T-012]] |

@@ -30,8 +30,8 @@ Test ([[T-009]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0003-converter-in-node-reusing-lba-dett-reader.md; docs/architecture/adr/ADR-0014-trace-recording-convention.md
+src/convert.mjs; src/text-exports.mjs; src/bounded-read.mjs; src/dett.mjs; src/synthetic-run.mjs; bin/drs-convert.mjs; test/nitraces.test.mjs; test/dett-limits.test.mjs; docs/architecture/adr/ADR-0003-converter-in-node-reusing-lba-dett-reader.md; docs/architecture/adr/ADR-0014-trace-recording-convention.md
 
 ## RTM Status
 
-Planned
+Implemented
