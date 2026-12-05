@@ -24,6 +24,8 @@
 | [[ADR-0014]] | Record the DETT trace and the NI I/O Trace by one convention beside the capture | Accepted | [[DRS-REQ-009]], [[DRS-REQ-013]] |
 | [[ADR-0015]] | Test with synthetic runs and LBA's public trace; keep real runs and their products on the laptop | Accepted | [[DRS-REQ-016]] |
 | [[ADR-0016]] | Stay beside LBA's reviewer station, not inside its sign-off gate | Accepted | none (scope) |
+| [[ADR-0017]] | Run the station on each DIAdem license holder's machine, started from LBA | Proposed | [[DRS-REQ-018]], [[DRS-REQ-019]], [[DRS-REQ-022]] |
+| [[ADR-0018]] | Review the ecosystem's requirements and API confidence in DIAdem | Proposed | [[DRS-REQ-020]], [[DRS-REQ-021]], [[DRS-REQ-022]] |
 
 ---
 
@@ -47,4 +49,6 @@ Generated from [docs/architecture/adr/README.md](https://github.com/labview-benc
 - [[ADR-0014]]
 - [[ADR-0015]]
 - [[ADR-0016]]
+- [[ADR-0017]]
+- [[ADR-0018]]
 <!-- /sections -->
