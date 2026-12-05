@@ -33,7 +33,7 @@ Each requirement has its own page (16 requirements):
 - [[DRS-REQ-007]]: Shared time axis (Implemented)
 - [[DRS-REQ-008]]: UTC offset of text exports (Planned)
 - [[DRS-REQ-009]]: Trace files and the DETT pair (Planned)
-- [[DRS-REQ-010]]: Markers on the time axis (Planned)
+- [[DRS-REQ-010]]: Markers on the time axis (Implemented)
 - [[DRS-REQ-011]]: Uniform hardware curves (Planned)
 - [[DRS-REQ-012]]: Event rates in 1 ms bins (Planned)
 - [[DRS-REQ-013]]: Spans, overflow and timing limits (Implemented)

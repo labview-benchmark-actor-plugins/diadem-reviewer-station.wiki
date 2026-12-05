@@ -15,7 +15,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-007]] | Shared time axis | Implemented | [[T-007]] |
 | [[DRS-REQ-008]] | UTC offset of text exports | Planned | [[T-008]] |
 | [[DRS-REQ-009]] | Trace files and the DETT pair | Planned | [[T-009]] |
-| [[DRS-REQ-010]] | Markers on the time axis | Planned | [[T-010]] |
+| [[DRS-REQ-010]] | Markers on the time axis | Implemented | [[T-010]] |
 | [[DRS-REQ-011]] | Uniform hardware curves | Planned | [[T-011]] |
 | [[DRS-REQ-012]] | Event rates in 1 ms bins | Planned | [[T-012]] |
 | [[DRS-REQ-013]] | Spans, overflow and timing limits | Implemented | [[T-013]] |
