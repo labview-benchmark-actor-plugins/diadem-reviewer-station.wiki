@@ -28,8 +28,8 @@ Test ([[T-016]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0013-where-it-runs.md; docs/architecture/adr/ADR-0015-fixtures-and-data-boundary.md
+tools/data_boundary_check.py; tests/test_data_boundary_check.py; test/fixtures/APPROVED.md; .github/workflows/data-boundary.yml; docs/architecture/adr/ADR-0013-where-it-runs.md; docs/architecture/adr/ADR-0015-fixtures-and-data-boundary.md
 
 ## RTM Status
 
-Planned
+Implemented

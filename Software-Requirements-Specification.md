@@ -39,7 +39,7 @@ Each requirement has its own page (16 requirements):
 - [[DRS-REQ-013]]: Spans, overflow and timing limits (Implemented)
 - [[DRS-REQ-014]]: Run folders stay unchanged (Implemented)
 - [[DRS-REQ-015]]: Frame at the cursor (Planned)
-- [[DRS-REQ-016]]: No capture data in the repository (Planned)
+- [[DRS-REQ-016]]: No capture data in the repository (Implemented)
 
 ---
 
