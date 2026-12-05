@@ -29,7 +29,7 @@ Test ([[T-020]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md
+bin/drs-requirements.mjs; src/requirements.mjs; src/requirements-schema.mjs; vendor/ecosystem-requirements/; test/requirements*.test.mjs; test/fixtures/requirements/; docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md
 
 ## RTM Status
 
