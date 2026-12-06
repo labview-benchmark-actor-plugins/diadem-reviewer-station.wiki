@@ -22,8 +22,8 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-014]] | Run folders stay unchanged | Implemented | [[T-014]] |
 | [[DRS-REQ-015]] | Frame at the cursor | Partial | [[T-015]] |
 | [[DRS-REQ-016]] | No capture data in the repository | Implemented | [[T-016]] |
-| [[DRS-REQ-018]] | Entry from LBA | Planned | [[T-018]] |
-| [[DRS-REQ-019]] | Supported DIAdem releases | Planned | [[T-019]] |
+| [[DRS-REQ-018]] | Entry from LBA | Partial | [[T-018]] |
+| [[DRS-REQ-019]] | Supported DIAdem releases | Partial | [[T-019]] |
 | [[DRS-REQ-020]] | Ecosystem requirements snapshot to TDMS | Planned | [[T-020]] |
 | [[DRS-REQ-021]] | Ecosystem Review layout | Planned | [[T-021]] |
 | [[DRS-REQ-022]] | Snapshot entry from LBA | Planned | [[T-022]] |

@@ -1,16 +1,24 @@
 # diadem-reviewer-station — Test Plan (part 2 of 2)
 
+| ID | Requirement | Level | Approach |
+| --- | --- | --- | --- |
+| [[T-023]] | [[DRS-REQ-023]] | Unit, and laptop | The Node test checks [[ADR-0019]] decision 3's correlation channels on a synthetic run with known answers and on a run without traces. For a written frame 166.6669921875 ms after `startMs` and a marker at `instantMs` 166.666992 (both 166,666,992 ns after `T0`), assert their `Time_s` values are equal and the frame's `MarkerCount` counts the marker. At exactly another written frame's instant, assert a DETT event and an I/O Trace call are each counted in that frame's window. For two written frames at one instant with a DETT event, an I/O Trace call and a marker in their interval, assert only the later frame counts them, the earlier frame's three counts and three first rows are 0, and both frames have the same `NextWrittenRow`. For each of `DettEvents`, `VisaCalls` and `Markers`, assert the sum of counts over written rows equals the number of that group's rows at or after the first written instant. For every row of `DettEvents`, `VisaCalls` and `Markers`, assert the last `Frames` row with `Time_s` at most that row's `Time_s` has a `ShownRow` equal to the written row whose window contains it; before the first written frame, `ShownRow` is 0 (and if no packet precedes the row, no frame is shown). Across all groups, assert `Time_s` order equals instant order, ties included. Against the host-free stub, script each E7 command on synthetic inputs with a gap, an unwritten frame, two markers, DETT events of two types and NI I/O Trace calls; assert its known answer and that no unrevealed name appears in output or the local log (#35). Separately, on the laptop, check P1 to P7 and E1 to E5 using authorized real data, a genuine second capture for E4 and station-side marker actions; time E6 over 100 steps with E1 shown. For native E7, Copilot CLI answers this fixed task list using only E7: step to the slowest VISA call, read the frame and E1 list there, add a station marker, and make the E5 report; record the verdict and check transcript redaction (#35). Unavailable native cases stay outstanding, not passed. The Node part also compares the correlation channels of the synthetic run, read back as canonical JSON, with an approved baseline (approval check A3, harness #39). |
+
+
 ### [[T-015]] operator trial
 
 1. Convert the authorized finished capture with `drs-convert <runFolder>
    --station-root <dir>`, outside the original capture. From the repository root
-   in a laptop PowerShell, run `.\tools\open-review.ps1 -Tdms <converted run.tdms>`.
+   in a laptop PowerShell, run `.\tools\open-review.ps1 -Tdms <converted run.tdms>`,
+   the developer route of the station's entry; it checks the DIAdem release against
+   `diadem-support.json` before DIAdem contact, as the LBA route does.
    Missing or blank `-Tdms` is refused before generation or DIAdem contact.
    If DIAdem is already open, use `-UseOpenDIAdem` only when
    you intend to switch to the review sheet and there are no loaded channels
    (NI's `EXAMPLE` data shown at DIAdem start counts). Proceed only when it prints
    `DRS Review opened`; any other ending, or a DIAdem error dialog, is a launch
-   failure. A run whose header is refused (not a DRS run, or its capture folder
+   failure. A launch failure exits with a code from the table under [[DRS-REQ-018]] and
+   one line of cause and fix hint. A run whose header is refused (not a DRS run, or its capture folder
    is missing) is never loaded; a failure after loading removes the groups, root
    properties and `DRS Review` sheet that the attempt added and restores prior
    root-property values and the previous VIEW cursor callback list, including

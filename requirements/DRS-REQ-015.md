@@ -29,7 +29,7 @@ Test ([[T-015]]).
 
 ## CodeRef
 
-diadem/review.vbs; diadem/launch.vbs; tools/open-review.ps1; tools/prepare-review.mjs; test/review.test.mjs; test/review-cursor.wsf; test/review-open.wsf; docs/architecture/adr/ADR-0006-specialist-view-layout.md; docs/architecture/adr/ADR-0007-frames-as-pictures-at-the-cursor.md
+diadem/review.vbs; diadem/launch.vbs; tools/open-review.ps1; tools/drs-entry.ps1; tools/prepare-review.mjs; test/review.test.mjs; test/open-review.test.mjs; test/review-cursor.wsf; test/review-open.wsf; docs/architecture/adr/ADR-0006-specialist-view-layout.md; docs/architecture/adr/ADR-0007-frames-as-pictures-at-the-cursor.md
 
 ## RTM Status
 

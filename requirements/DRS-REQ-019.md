@@ -28,8 +28,8 @@ Test ([[T-019]]).
 
 ## CodeRef
 
-diadem-support.json; diadem-support.schema.json; src/diadem-support.mjs; tools/diadem-registration.ps1; test/diadem-support.test.mjs; docs/architecture/adr/ADR-0017-license-holders-through-lba.md; docs/architecture/diadem-python-integration.md
+diadem-support.json; diadem-support.schema.json; src/diadem-support.mjs; tools/diadem-registration.ps1; tools/drs-entry.mjs; tools/drs-entry.ps1; tools/package_release.py; test/diadem-support.test.mjs; test/open-review.test.mjs; tests/test_package_release.py; docs/architecture/adr/ADR-0017-license-holders-through-lba.md; docs/architecture/diadem-python-integration.md
 
 ## RTM Status
 
-Planned
+Partial
