@@ -41,7 +41,7 @@ Each requirement has its own page (22 requirements):
 - [[DRS-REQ-012]]: Event rates in 1 ms bins (Implemented)
 - [[DRS-REQ-013]]: Spans, overflow and timing limits (Implemented)
 - [[DRS-REQ-014]]: Run folders stay unchanged (Implemented)
-- [[DRS-REQ-015]]: Frame at the cursor (Planned)
+- [[DRS-REQ-015]]: Frame at the cursor (Partial)
 - [[DRS-REQ-016]]: No capture data in the repository (Implemented)
 - [[DRS-REQ-018]]: Entry from LBA (Planned)
 - [[DRS-REQ-019]]: Supported DIAdem releases (Planned)

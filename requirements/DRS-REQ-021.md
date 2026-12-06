@@ -14,7 +14,7 @@ The operator and the partners review the ecosystem's requirements and API confid
 
 ## Acceptance Criteria
 
-1. On the laptop, the layout script builds the "DRS Ecosystem Review" sheet from a converted synthetic snapshot, with one table row per repository showing the counts, the level, the label, the distribution, for `UNKNOWN` the reason, and beside the level the `alw-judge` conclusion: the snapshot's value for a repository with a run, and `none` for a repository without one.
+1. On the laptop, the layout script builds the "DRS Ecosystem Review" sheet from a converted actual ecosystem snapshot, with one table row per repository showing the counts, the level, the label, the distribution, for `UNKNOWN` the reason, and beside the level the `alw-judge` conclusion: the snapshot's value for a repository with a run, and `none` for a repository without one.
 2. Selecting a repository lists its requirements and its API elements.
 3. The sheet shows the snapshot's scope and build time. No confidence below L4 is shown without `heuristic`.
 

@@ -20,7 +20,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-012]] | Event rates in 1 ms bins | Implemented | [[T-012]] |
 | [[DRS-REQ-013]] | Spans, overflow and timing limits | Implemented | [[T-013]] |
 | [[DRS-REQ-014]] | Run folders stay unchanged | Implemented | [[T-014]] |
-| [[DRS-REQ-015]] | Frame at the cursor | Planned | [[T-015]] |
+| [[DRS-REQ-015]] | Frame at the cursor | Partial | [[T-015]] |
 | [[DRS-REQ-016]] | No capture data in the repository | Implemented | [[T-016]] |
 | [[DRS-REQ-018]] | Entry from LBA | Planned | [[T-018]] |
 | [[DRS-REQ-019]] | Supported DIAdem releases | Planned | [[T-019]] |
