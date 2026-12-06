@@ -17,8 +17,13 @@ Every page is generated from the repository's `docs/` folder on `develop` by `wi
 
 - [[DIAdem-Python-Integration]]: DIAdem and Python — reference for the station
 
+## More documentation
+
+- [[Agent-API]]: Local correlator agent API (E7)
+
 <!-- sections -->
 - [[ADR-Index]]
+- [[Agent-API]]
 - [[Architecture-Packet]]
 - [[DIAdem-Python-Integration]]
 - [[Requirements-Traceability-Matrix]]

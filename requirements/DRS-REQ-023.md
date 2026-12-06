@@ -24,6 +24,8 @@ The operator's acceptance test for the DIAdem adoption (grant G25) is a DIAdem-b
 ## Verification
 
 Test ([[T-023]]), and Demonstration (the operator's acceptance run).
+The Node-only E7 contract/stub and A7 regression are described in
+the agent API ([[Agent-API]]); they do not replace the DIAdem driver or real laptop acceptance.
 
 ## TestID
 
@@ -31,7 +33,7 @@ Test ([[T-023]]), and Demonstration (the operator's acceptance run).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md; src/correlate.mjs; test/correlate.test.mjs
+docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md; src/correlate.mjs; test/correlate.test.mjs; docs/agent-api.md; src/agent.mjs; src/agent-command.schema.json; src/agent-driver.mjs; src/agent-stub.mjs; src/agent-store.mjs; src/agent-stdio.mjs; bin/drs-agent.mjs; test/agent.test.mjs; test/agent-stdio.test.mjs; test/agent-approvals.test.mjs; test/approvals/agent-stub-transcript.approved.json
 
 ## RTM Status
 
