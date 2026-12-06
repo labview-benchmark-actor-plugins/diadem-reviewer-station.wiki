@@ -28,8 +28,8 @@ Test ([[T-021]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md
+diadem/requirements.vbs; test/requirements-selection.wsf; test/review.test.mjs; docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md; docs/testing/test-plan.md
 
 ## RTM Status
 
-Planned
+Partial

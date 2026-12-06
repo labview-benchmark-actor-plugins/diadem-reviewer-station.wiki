@@ -45,9 +45,9 @@ Each requirement has its own page (22 requirements):
 - [[DRS-REQ-016]]: No capture data in the repository (Implemented)
 - [[DRS-REQ-018]]: Entry from LBA (Partial)
 - [[DRS-REQ-019]]: Supported DIAdem releases (Partial)
-- [[DRS-REQ-020]]: Ecosystem requirements snapshot to TDMS (Planned)
-- [[DRS-REQ-021]]: Ecosystem Review layout (Planned)
-- [[DRS-REQ-022]]: Snapshot entry from LBA (Planned)
+- [[DRS-REQ-020]]: Ecosystem requirements snapshot to TDMS (Implemented)
+- [[DRS-REQ-021]]: Ecosystem Review layout (Partial)
+- [[DRS-REQ-022]]: Snapshot entry from LBA (Partial)
 - [[DRS-REQ-023]]: Frame correlator (Planned)
 
 ---

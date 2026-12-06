@@ -28,8 +28,8 @@ Test ([[T-022]]).
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md; docs/architecture/adr/ADR-0017-license-holders-through-lba.md
+tools/open-requirements.ps1; tools/drs-entry.ps1; tools/drs-entry.mjs; diadem/launch.vbs; test/open-requirements.test.mjs; docs/architecture/adr/ADR-0018-ecosystem-requirements-review.md; docs/architecture/adr/ADR-0017-license-holders-through-lba.md
 
 ## RTM Status
 
-Planned
+Partial
