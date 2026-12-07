@@ -1,111 +1,12 @@
-# diadem-reviewer-station — Test Plan (part 5 of 5)
+# diadem-reviewer-station — Test Plan (part 5 of 7)
 
-## Approval checks (regression)
-
-These checks compare outputs with reviewed baselines under [[ADR-0020]]. A1 to A4
-and A7 use host-free synthetic fixtures; native A5 and A6 use authorized real data.
-They supplement, not replace, acceptance tests or change requirement status.
-A1, A2 and A4 are the Node harness (#39); A3 is FC-INDEX (#38); A5 and A6
-come from the laptop layout work. The latter checks are planned and are not CI
-tests; CI reads only their verdicts (see [Native evidence statuses](#native-evidence-statuses)).
-
-| ID and baseline name | Output | Requirements guarded | Where it runs |
+| ID | Requirement | Level | Approach |
 | --- | --- | --- | --- |
-| A1 `convert-<case>.approved.json` | Each synthetic run in `test/convert.test.mjs`: `run.tdms` read back as canonical JSON, including file, group and channel properties, types, lengths and values. | [[DRS-REQ-005]], [[DRS-REQ-007]], [[DRS-REQ-010]], [[DRS-REQ-011]], [[DRS-REQ-012]], [[DRS-REQ-013]] | Node, CI (#39) |
-| A2 `requirements-public.approved.json`, `requirements-local-private-unread.approved.json` | Both synthetic requirement fixtures' `requirements.tdms`, read back as canonical JSON with properties, types, lengths and values. | [[DRS-REQ-020]] | Node, CI (#39) |
-| A3 `frames-correlation-<case>.approved.json` | Correlation channels and `interval_median_s` of each synthetic FC-INDEX case, read back from `run.tdms` as canonical JSON. | [[DRS-REQ-023]] | Node, CI (#38) |
-| A4 `cli-drs-convert-*.approved.txt`, `cli-drs-requirements-*.approved.txt` | Each CLI's usage, one success summary and one line per refusal code reachable by the tests, with paths replaced by placeholders. | [[DRS-REQ-005]], [[DRS-REQ-008]], [[DRS-REQ-009]], [[DRS-REQ-014]], [[DRS-REQ-020]] | Node, CI (#39) |
-| A5 `diadem-*.approved.json` on the laptop | Authorized real run's VIEW and REPORT state as JSON: sheets, areas, channels, cursor instant, `ShownRow`, E1 list and report fields. | [[DRS-REQ-015]], [[DRS-REQ-023]] | DIAdem laptop (layout work) |
-| A6 screenshot baselines on the laptop | Screenshots of VIEW and the E5 report page for the authorized real run, compared with operator-approved screenshots. | [[DRS-REQ-015]], [[DRS-REQ-023]] | DIAdem laptop (layout and acceptance work) |
-| A7 `agent-stub-transcript.approved.json` | E7 command transcript from `test/agent-approvals.test.mjs`: every command/step kind, exit code, cause and redacted JSON. `test/agent.test.mjs` and `test/agent-stdio.test.mjs` add known-answer, HMAC/leak, I/O/boundary and shared CLI/MCP checks. Stub JSON reports are not rendered NI REPORTs; see `docs/agent-api.md` for the exact baseline addition. | [[DRS-REQ-023]] | Node, CI (FC-AGENT-API, #44); no laptop acceptance claim |
+| [[T-024]] | [[DRS-REQ-024]] | Unit, and laptop | Run the trace check (`src/trace-check.mjs`) on synthetic runs (`test/trace-check.test.mjs`). For each trace refusal fixture of [[T-008]], [[T-009]] and [[T-012]] (two files of each kind, `NITraces` that is not a folder, a `.det` that is not a trace or over the input limit, a `.txt` without its `.det`, a renumbered row, a row 2 µs late, a time that is not a time of day, a malformed row, a pair whose offset changes, a pair over 12 hours, an ambiguous pair offset, a pair export that starts at 00:00:00, XML and CSV exports with no UTC offset, an XML that is not XML, calls over 12 hours, and traces too long for the `Uniform` group), assert that `convertRun` refuses it and that the check gives `fail` with that code as `reason`, and no `no-traces` finding beside it. For each run `convertRun` accepts (pairs at +01:00, -05:00 and +12:00, with and without an I/O Trace XML, CSV or `.nitrace`; a `.det` alone; a `.nitrace` alone; no traces; an empty `NITraces`), assert `pass` or the expected `warn` findings, and assert every field of one result. Assert that an agreeing expected offset passes and a differing one fails with `utc-offset-mismatch`, and that a trace with no events or calls, or wholly before or after the capture, fails while one more than 2 s beyond either end warns and one exactly 2 s beyond does not; assert that an I/O Trace export of exactly 1000 calls, NI I/O Trace's default Call history depth (NI I/O Trace help, Capture Options), whose first call is more than 2 s after the capture start warns `iotrace-history-depth`, while 999 or 1001 calls starting as late, or 1000 starting within 2 s, give no such finding; assert that a `capture.json` without a duration warns, that a `Uniform` refusal from the run's own samples gives no finding, and that a folder that is not a run is refused without its path. Each case asserts the run folder's tree digest unchanged and nothing written beside it. Run `tools/check-traces.ps1` with LBA's exact command line (`powershell.exe` on Windows, `pwsh` elsewhere) and DIAdem stubbed with no registration, so that a detection would fail the case (`test/check-traces.test.mjs`): for each argument refusal of `open-review.ps1` that applies, each malformed or out-of-range `-ExpectUtcOffset`, a folder that is not a run, a run without `capture.json` or with one that is not JSON, Node.js not on `PATH` and each missing station file, assert its code, one line on stderr and empty stdout; for a run with no traces, a `.nitrace` alone, and an XML without a pair, and `-ExpectUtcOffset` given as `-05:00`, `-ExpectUtcOffset:-09:30` and `-12:00`, assert exit 0 and one ASCII JSON line; in every case assert the fixture tree unchanged and no DIAdem call. On the laptop, run the check once on an authorized real capture, hashing every run-folder file before and after, and record only the verdict, the finding ids and levels and the counts, privately. |
+| [[T-025]] | [[DRS-REQ-025]] | Unit, and repository | Feed the gate mocked status lists (`test/native-evidence-gate.test.mjs`): assert that `success` with a verdict on both `drs/A5` and `drs/A6` on the commit passes, and that each of these fails with one line per context naming the cause and the fix: both missing, only one, `failure`, `error`, `pending`, posted by a bot, `success` without a verdict, both only on the parent commit, only the self-test contexts, a newer failure over an older success, and a status API that cannot be read. Assert that the description guard refuses a path, a file name, a run id, a name, a link and free text, that a payload with another context, state or link is refused, and that only the latest failed gate run per event and branch is re-run, ignoring a run that skipped its job. With a temporary git repository and tiny synthetic JSON files and PNG images (`test/native-evidence.test.mjs`), assert that the poster refuses a HEAD other than the claimed commit, an uncommitted or untracked file, evidence inside a working tree, received files older than the checkout, a real post from CI, and an A6 record that is missing, lists other images or names another SHA-256, and that it posts nothing then; assert the A5 and A6 verdicts and counts, that a dry run prints the statuses and posts nothing, and that a post sends only the statuses and re-runs the failed gate. Assert that `tools/package_release.py` refuses a commit that fails the gate before creating any output, and calls the gate on the exact commit (`tests/test_package_release.py`). On the pull request, the `native-evidence-self-test` label runs the gate on the head with `drs/self-test/A5` and `drs/self-test/A6`: record it failing without them, failing with one or with a `failure`, passing with both, and failing on a new head that has none. Assert that the `main` ruleset requires `native-evidence`. The real contexts are first posted by the laptop run of A5 and A6 (FC-LAYOUT, #55). |
 
-Host-free JSON and text baselines are under `test/approvals/`; both A5 and A6
-stay on the laptop outside the repository. A5 may export only its verdict and
-tested code commit; A6 may additionally report size and pixel difference.
-No real-derived baseline is committed ([[DRS-REQ-016]], [[ADR-0015]]). Release CI
-rejects missing, failing or wrong-commit native evidence through the statuses
-below ([[DRS-REQ-025]], [[ADR-0022]], #49); a passing Node test is not a substitute.
 
-### Native evidence statuses
-
-The laptop reports A5 and A6 as commit statuses on the commit it tested. Each
-holds a verdict and aggregate numbers, never a path, name, file name, run id or
-log, and links here or nowhere.
-
-| Context | Check | Description when it passes | Description when it fails |
-| --- | --- | --- | --- |
-| `drs/A5` | A5 | `pass: N of N state files equal` | `fail: E of T state files equal; X differ, Y missing, Z unapproved, W unreadable` |
-| `drs/A6` | A6 | `pass: N of N images match; same size; P px differ, max R%` | `fail: E of T images match; a size mismatch, b over limit, c missing, d unapproved, e unreadable; P px differ, max R%` |
-
-A failure lists only its non-zero causes. `P` is the sum of differing pixels
-over the images of the same size, and `R` the largest share of differing
-pixels in one image, to four decimals. `drs/self-test/A5` and
-`drs/self-test/A6` test the gate only and never count as evidence.
-
-**On the laptop.**
-
-1. Check out the exact commit under test in a clean working tree (no changes,
-   no untracked files), then run the layout work that writes the received
-   files. Files written before that checkout are refused as stale.
-2. Keep four directories outside every git working tree: A5 approved,
-   A5 received, A6 approved and A6 received. A5 files are
-   `<name>.approved.json` and `<name>.received.json`; A6 files are
-   `<name>.approved.png` and `<name>.received.png`. A name is letters, digits,
-   `_` and `-`, starting with a letter or digit.
-3. To approve an A5 state, review the received file and copy it to the
-   approved directory as `<name>.approved.json`. To approve A6 images, review
-   them, copy each to `<name>.approved.png`, and write `a6-approval.json` in
-   the A6 approved directory yourself; the tool reads it and never writes it:
-
-   ```json
-   {
-     "schema": "diadem-reviewer-station/a6-approval@1",
-     "approvedBy": "<operator>",
-     "approvedAt": "2026-12-07T09:00:00+01:00",
-     "channelTolerance": 0,
-     "images": {
-       "view": { "sha256": "<64 hex>", "maxDifferentPixels": 0 },
-       "report-e5": { "sha256": "<64 hex>", "maxDifferentPixels": 0 }
-     }
-   }
-   ```
-
-   `(Get-FileHash -Algorithm SHA256 view.approved.png).Hash` gives the
-   SHA-256. A pixel differs when any of its red, green, blue or alpha values
-   differs by more than `channelTolerance`; an image passes with its approved
-   size and at most `maxDifferentPixels` differing pixels. Changing an
-   approved image without recording it again is refused.
-4. From the checkout, with `gh auth login` done or `GH_TOKEN` set to the
-   operator's token, print the statuses first, then post them:
-
-   ```powershell
-   $sha = git rev-parse HEAD
-   node tools/native-evidence.mjs --commit $sha --a5-approved <dir> --a5-received <dir> --a6-approved <dir> --a6-received <dir> --dry-run
-   node tools/native-evidence.mjs --commit $sha --a5-approved <dir> --a5-received <dir> --a6-approved <dir> --a6-received <dir>
-   ```
-
-   Exit code 0 means every check passed and was posted, 3 that a check failed
-   and its `failure` was posted, 1 that it refused and posted nothing (or a
-   post failed), and 2 a usage error. Per-file results are printed as
-   `local (stays on this laptop)` lines; keep them there. After posting, the
-   tool re-runs the commit's failed gate runs. A gate run still in progress
-   read the statuses before they existed: re-run it once it ends.
-
-**In CI.** The `native-evidence` workflow runs
-`node tools/native-evidence-gate.mjs --sha <commit>` on the head of each pull
-request into `main`, on each push to `main` and on each `v*` tag. It fails
-unless the newest `drs/A5` and `drs/A6` on that commit are `success` with a
-verdict and were not posted by a bot, printing one line per context with the
-cause and the fix. `tools/package_release.py` runs the same gate and builds no
-archive for a commit that fails it. The `native-evidence-self-test` label on a
-pull request runs the gate on its head with `--self-test`, to show it failing
-and passing without the real contexts.
-
-**For a release.** Post A5 and A6 on the release pull request's head, so that
-its `native-evidence` check passes. Merge it, then run and post them again on
-the merge commit on `main`, whose push re-runs the gate. Build the archive with
-`tools/package_release.py` from that commit, and tag it `v*`; the tag's gate
-reads the same commit's statuses.
+The [[T-021]] selector uses NI's documented [channel-table context menu](https://www.ni.com/docs/en-US/bundle/diadem/page/contextmenu/objects/contextmenu_objects_imenupoint.htm) and [ActiveRow](https://www.ni.com/docs/en-US/bundle/diadem/page/scriptview/properties/view_property_activerow_itochanneltableint.htm). Highlighting a cell alone is not the activation gesture; no chart cursor needs to move.
 
 ---
 

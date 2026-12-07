@@ -1,6 +1,6 @@
 # diadem-reviewer-station — Test Plan
 
-This page is split into 5 parts to stay within the wiki page budget of 16384 bytes.
+This page is split into 7 parts to stay within the wiki page budget of 16384 bytes.
 
 ---
 
@@ -13,4 +13,6 @@ Generated from [docs/testing/test-plan.md](https://github.com/labview-benchmark-
 - [[Test-Plan-Part-3]]
 - [[Test-Plan-Part-4]]
 - [[Test-Plan-Part-5]]
+- [[Test-Plan-Part-6]]
+- [[Test-Plan-Part-7]]
 <!-- /sections -->
