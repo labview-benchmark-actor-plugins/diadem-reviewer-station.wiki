@@ -1,10 +1,11 @@
-# Local correlator agent API (E7) (part 1 of 2)
+# Local correlator agent API (E7) (part 1 of 3)
 
-FC-AGENT-API (#44), [[ADR-0019]] decision 5, [[DRS-REQ-023]]. This increment is **Node-only**.
-The default driver reads an already converted `run.tdms`; it does not launch DIAdem,
+FC-AGENT-API (#44), [[ADR-0019]] decision 5, [[DRS-REQ-023]].
+The default driver (stub) is **Node-only**: it reads an already converted `run.tdms`; it does not launch DIAdem,
 open a picture, interact with applications, listen on a socket, or make a rendered NI REPORT.
-Successful commands say `evidence: "stub"` and explicitly deny DIAdem acceptance.
-The DIAdem driver, real-run acceptance and E6 display latency remain laptop work.
+Its successful commands say `evidence: "stub"` and explicitly deny DIAdem acceptance.
+`--driver=diadem` selects the [DIAdem driver](#diadem-driver-fc-layout-55), which drives the open DRS Review
+on a licensed DIAdem 2026 station, including its REPORT commands; real-run acceptance (FC-AT) and E4 remain pending (#55).
 
 
 ## Transport and schema
@@ -30,6 +31,8 @@ Node 24 or later; no runtime dependencies or build step.
   returns process exit code 1 rather than leaving a CLI/MCP caller waiting.
   The diagnostic is fixed and contains no exception, stack or private data;
   if stderr has also failed, the nonzero exit remains the failure signal.
+- `--driver=stub` (the default) or `--driver=diadem`, with or without `--mcp`, selects the driver for the whole
+  process. Any other argument, or a repeated one, is a usage error (exit 2).
 - `--help` is transport help, not a command. There is **no** reveal argument, tool, or environment switch.
 
 CLI request example (substitute an operator-approved run and a separate station root):
@@ -68,8 +71,30 @@ selectors are refused; labels are never selectors.
 | `state` | `{}` | Cursor state below |
 | `marker.add` | `label` (at most 80 Unicode code points, empty allowed; plain text that DIAdem 2026 can read, so a character such as an emoji is refused with `label-unreadable`, exit 1, and the sidecar is unchanged) | `{marker,state}`; generated station id at the cursor |
 | `marker.remove` | `id` | `{marker,state}`; exactly one **station** marker, never a capture/DETT marker |
-| `report.cursor` | `{}` | `{path,kind,pageCount,rendered,acceptance}` |
-| `report.clip` | `fromMarkerId`, `toMarkerId` | Same report metadata; closed, ordered interval; no frames is an error |
+| `report.cursor` | `{}` | `{path,kind,pageCount,rendered,acceptance}`; the DIAdem driver adds `elapsedMs` |
+| `report.clip` | `fromMarkerId`, `toMarkerId`: `#N` is row N of the Markers group, anything else the one marker whose non-empty id it matches | Same report metadata; one page per written frame in the closed interval, at most 200 |
+
+Both report commands follow `diadem/report.vbs` (slice B1, E5 and P7), the DIAdem REPORT authority, and the stub
+mirrors it: the same names, refusals and refusal order. A cursor report is named `cursor-at-<instant>`, a clip
+`clip-<from>-to-<to>` with the marker instants (for example `+71.086600s`); when that name exists, `-2` to `-99`
+is added, and a report never replaces a file. Refusals, all exit 1 and nothing saved:
+
+| Code | When |
+| --- | --- |
+| `no-markers` | the run has no markers, so there is no clip |
+| `marker-not-found` | a selector is not a row of the Markers group, or not exactly one marker's id |
+| `clip-same-marker` | both selectors name the same marker |
+| `clip-order` | the first marker is after the second |
+| `clip-too-long` | more than 200 written frames lie between the markers |
+| `empty-clip` | no written frame lies between the markers |
+| `report-too-dense` | a page has more lines than fit at the smallest text size (more than 144) |
+| `report-exists` | the name and its `-2` to `-99` variants exist |
+| `report-target` | the station reports folder is unsafe, unavailable, or changed during the report |
+| `report-failed` | the report could not be made |
+| `report-busy` | DIAdem only: a REPORT sheet named `DRS Report` exists |
+| `not-drs-review`, `no-cursor` | DIAdem only: the review was not opened by DRS, or its cursor has no position |
+
+`test/agent.test.mjs` reads the codes `diadem/report.vbs` raises and requires them to be exactly these.
 
 Stepping:
 
@@ -112,90 +137,6 @@ then uses binary packet lookup, `ShownRow`, counts and first rows for E1.
 Earlier written ties own no window; the shown row owns `[instant,nextWrittenInstant)`.
 Before the first written frame E1 is empty. No backward frame scan or whole-trace scan
 is performed to find the shown frame/E1 window; materializing returned lists has its own cost.
-
-
-## Station persistence and privacy
-
-The input run is read-only. The existing station-root checks run before input access/writes;
-agent/report outputs additionally reject escaping links, final symlinks and hard-linked files.
-Special files, including POSIX FIFOs at log, salt, reveal, converted TDMS, station-marker and
-marker-lock paths, are refused before opening them so a refused path cannot stall subsequent
-CLI or MCP requests. Marker-lock contention still returns `busy` after the bounded wait;
-non-regular lock files are never read, and foreign or unreadable locks are left in place.
-A missing station-marker sidecar still means there are no station markers.
-As with the converter, directory checks are path-based: the residual directory-swap race
-of [[ADR-0008]] / DRS#22 is not claimed fixed by this increment. Restrict station-root write access
-to the operator. No permission/ACL changes to other folders or station policies are made.
-
-The operator owns these files:
-
-| Path under station root | Purpose |
-| --- | --- |
-| `.drs-agent-salt` | 32 random bytes, exclusively created once (mode 0600 where supported); never returned or logged |
-| `.drs-agent-salt.lock` | Temporary owned lock serializing salt creation across sessions; a waiter that finds the complete 32-byte salt reads it without the lock; the same 2-second wait and ownership rules as marker edits |
-| `run-<uuid>\agent\reveal.json` | Optional operator file, exactly `{"revealNames":true}` or `{"revealNames":false}` |
-| `run-<uuid>\agent\commands.jsonl` | Append-only local command arguments, exit code, cause, evidence kind, redaction flag and elapsed milliseconds |
-| `run-<uuid>\markers.station.json` | Existing station marker sidecar; add/remove share its existing lock and staged-write helpers |
-| `run-<uuid>\reports\stub-<kind>-<uuid>.json` | Explicit stub evidence, not rendered NI REPORT output |
-
-Default redaction replaces VI names, VISA call/resource strings, labels, ids, paths,
-free-text event/details fields and unknown string/key content with
-`h:` plus the first 12 lowercase hex digits of HMAC-SHA-256, keyed by that station's salt.
-Known protocol fields, curve names/units, counts, rows, relative instants, durations and values stay
-clear. Issued selector hashes remain usable without another layer of hashing.
-MCP request ids are protocol correlation identifiers, echoed unchanged; do not put private data in them.
-
-Only a **local operator**, outside either command surface, creates/edits the reveal file.
-It is checked before every valid command, defaults off, and invalid/unreadable content refuses
-the command. Reveal is per run, not inherited by another open. Remove the file or set false
-to revoke it; earlier explicitly revealed logs/reports are not retroactively scrubbed.
-Validation and execution failures remain redacted even when reveal is enabled.
-Never delete/replace a salt merely to make an error disappear: it changes all selectors.
-
-Logs are opened before driver execution. A write/close failure returns nonzero
-`log-failed` with `outcomeUnknown: true`: a side effect might already have completed.
-Before any safe station/run context exists, logging is impossible; the result explicitly
-says `logged: false` and why. A failed open with a usable destination is logged in that
-candidate run's agent directory, not in the previous run's revealed context. Later refusals
-can keep using that safe audit destination without claiming a driver is open. Malformed requests
-are logged as an opaque hash, not as untrusted property names or parser error text.
-Latency is command processing time up to the append, not E6 picture/display latency.
-
-State and marker-dependent commands re-read the sidecar, so another session's additions,
-removals or sidecar deletion are visible without reopening. Changed content re-correlates
-the merged markers at the preserved cursor and invalidates the cached marker step index
-and tied-marker selection. Unchanged content does not rerun whole-trace correlation.
-The stub **does not rewrite** the converted fixture or pretend to have reloaded DIAdem.
-The real driver must reconvert/reload as [[ADR-0019]] decision 4 requires, and add station markers
-through `addStationMarker`, so it refuses a label DIAdem 2026 cannot read with the same `label-unreadable`.
-Clip evidence contains one page record per written frame (including earlier written ties);
-each page's causal state still identifies the last written tie. Neither report type changes
-the cursor. Every document carries `evidence: "stub"`, `rendered: false`, `acceptance: false`.
-
-### Stub report storage format
-
-New cursor and clip documents use `schema: "diadem-reviewer-station/stub-report@2"`.
-Unlike `@1`, the run-wide `markers` list occurs **once at document level**, not in every
-`pages[].state`. Each page retains its full causal state otherwise, including all actual
-`E1.dett`, `E1.visa` and `E1.markers` entries, counts, curves and frame information.
-To reconstruct the ordinary state shape, combine a page's state with the document's
-`markers`. Clip `fromS`/`untilS`, page ordering, inclusive endpoints and written ties are
-unchanged. Cursor pages still contain `{state}`; clip pages contain `{frame,state}`.
-Existing `@1` files are not rewritten. CLI/MCP schemas, returned report metadata and the
-A7 transcript are unchanged; neither storage version is native NI REPORT evidence.
-
-The producer creates clip pages lazily. The store redacts and serializes each shared marker
-and each page separately, awaiting each write before requesting the next record. It never
-builds a whole-report object/string or repeats run-wide marker metadata per frame. Additional
-report buffering is linear in shared markers plus the largest page, not frames × run-wide
-markers. The loaded TDMS and existing issued-hash registry still consume memory; a large
-actual E1 window still costs memory, and tied pages retain their full E1.
-There is no report-size cap or new command option. Metadata is returned only after writes,
-ownership rechecks and close succeed. A failure removes the incomplete file only while its
-identity and station boundary can still be verified; otherwise it may remain for operator
-inspection. Secondary close or cleanup failures are retained with the original cause in an
-aggregate error, preserving the primary error code and the normal redacted failure/logging
-contract. The command still fails explicitly, without success-shaped report metadata.
 
 ---
 
