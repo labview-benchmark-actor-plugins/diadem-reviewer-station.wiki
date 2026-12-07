@@ -26,6 +26,10 @@ The operator's acceptance test for the DIAdem adoption (grant G25) is a DIAdem-b
 Test ([[T-023]]), and Demonstration (the operator's acceptance run).
 The Node-only E7 contract/stub and A7 regression are described in
 the agent API ([[Agent-API]]); they do not replace the DIAdem driver or real laptop acceptance.
+The review layout's context menu commands, text box and frame timing sheet for P2, P4, P5 and E1 to E3 have
+host-free regressions against DIAdem stand-ins ([[T-023]]); like the stub, they are not native acceptance.
+For E3, a written frame is a gap only when its interval is more than twice the run's median written interval;
+exactly twice is not a gap.
 
 ## TestID
 
@@ -33,8 +37,8 @@ the agent API ([[Agent-API]]); they do not replace the DIAdem driver or real lap
 
 ## CodeRef
 
-docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md; src/correlate.mjs; test/correlate.test.mjs; docs/agent-api.md; src/agent.mjs; src/agent-command.schema.json; src/agent-driver.mjs; src/agent-stub.mjs; src/agent-store.mjs; src/agent-stdio.mjs; bin/drs-agent.mjs; test/agent.test.mjs; test/agent-stdio.test.mjs; test/agent-approvals.test.mjs; test/approvals/agent-stub-transcript.approved.json
+docs/architecture/adr/ADR-0019-frame-correlator-in-diadem.md; src/correlate.mjs; test/correlate.test.mjs; docs/agent-api.md; src/agent.mjs; src/agent-command.schema.json; src/agent-driver.mjs; src/agent-stub.mjs; src/agent-store.mjs; src/agent-stdio.mjs; bin/drs-agent.mjs; test/agent.test.mjs; test/agent-stdio.test.mjs; test/agent-approvals.test.mjs; test/approvals/agent-stub-transcript.approved.json; diadem/review.vbs; diadem/launch.vbs; tools/station-marker.mjs; test/review-steps.test.mjs; test/review-steps.wsf
 
 ## RTM Status
 
-Planned
+Partial

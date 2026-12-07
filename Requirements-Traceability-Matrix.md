@@ -27,7 +27,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-020]] | Ecosystem requirements snapshot to TDMS | Implemented | [[T-020]] |
 | [[DRS-REQ-021]] | Ecosystem Review layout | Partial | [[T-021]] |
 | [[DRS-REQ-022]] | Snapshot entry from LBA | Partial | [[T-022]] |
-| [[DRS-REQ-023]] | Frame correlator | Planned | [[T-023]] |
+| [[DRS-REQ-023]] | Frame correlator | Partial | [[T-023]] |
 | [[DRS-REQ-024]] | Trace check before DIAdem | Partial | [[T-024]] |
 | [[DRS-REQ-025]] | Native evidence release gate | Partial | [[T-025]] |
 
