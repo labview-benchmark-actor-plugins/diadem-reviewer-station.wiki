@@ -1,8 +1,9 @@
-# diadem-reviewer-station — Test Plan (part 2 of 2)
+# diadem-reviewer-station — Test Plan (part 2 of 3)
 
 | ID | Requirement | Level | Approach |
 | --- | --- | --- | --- |
 | [[T-023]] | [[DRS-REQ-023]] | Unit, and laptop | The Node test checks [[ADR-0019]] decision 3's correlation channels on a synthetic run with known answers and on a run without traces. For a written frame 166.6669921875 ms after `startMs` and a marker at `instantMs` 166.666992 (both 166,666,992 ns after `T0`), assert their `Time_s` values are equal and the frame's `MarkerCount` counts the marker. At exactly another written frame's instant, assert a DETT event and an I/O Trace call are each counted in that frame's window. For two written frames at one instant with a DETT event, an I/O Trace call and a marker in their interval, assert only the later frame counts them, the earlier frame's three counts and three first rows are 0, and both frames have the same `NextWrittenRow`. For each of `DettEvents`, `VisaCalls` and `Markers`, assert the sum of counts over written rows equals the number of that group's rows at or after the first written instant. For every row of `DettEvents`, `VisaCalls` and `Markers`, assert the last `Frames` row with `Time_s` at most that row's `Time_s` has a `ShownRow` equal to the written row whose window contains it; before the first written frame, `ShownRow` is 0 (and if no packet precedes the row, no frame is shown). Across all groups, assert `Time_s` order equals instant order, ties included. Against the host-free stub, script each E7 command on synthetic inputs with a gap, an unwritten frame, two markers, DETT events of two types and NI I/O Trace calls; assert its known answer and that no unrevealed name appears in output or the local log (#35). Separately, on the laptop, check P1 to P7 and E1 to E5 using authorized real data, a genuine second capture for E4 and station-side marker actions; time E6 over 100 steps with E1 shown. For native E7, Copilot CLI answers this fixed task list using only E7: step to the slowest VISA call, read the frame and E1 list there, add a station marker, and make the E5 report; record the verdict and check transcript redaction (#35). Unavailable native cases stay outstanding, not passed. The Node part also compares the correlation channels of the synthetic run, read back as canonical JSON, with an approved baseline (approval check A3, harness #39). |
+| [[T-025]] | [[DRS-REQ-025]] | Unit, and repository | Feed the gate mocked status lists (`test/native-evidence-gate.test.mjs`): assert that `success` with a verdict on both `drs/A5` and `drs/A6` on the commit passes, and that each of these fails with one line per context naming the cause and the fix: both missing, only one, `failure`, `error`, `pending`, posted by a bot, `success` without a verdict, both only on the parent commit, only the self-test contexts, a newer failure over an older success, and a status API that cannot be read. Assert that the description guard refuses a path, a file name, a run id, a name, a link and free text, that a payload with another context, state or link is refused, and that only the latest failed gate run per event and branch is re-run, ignoring a run that skipped its job. With a temporary git repository and tiny synthetic JSON files and PNG images (`test/native-evidence.test.mjs`), assert that the poster refuses a HEAD other than the claimed commit, an uncommitted or untracked file, evidence inside a working tree, received files older than the checkout, a real post from CI, and an A6 record that is missing, lists other images or names another SHA-256, and that it posts nothing then; assert the A5 and A6 verdicts and counts, that a dry run prints the statuses and posts nothing, and that a post sends only the statuses and re-runs the failed gate. Assert that `tools/package_release.py` refuses a commit that fails the gate before creating any output, and calls the gate on the exact commit (`tests/test_package_release.py`). On the pull request, the `native-evidence-self-test` label runs the gate on the head with `drs/self-test/A5` and `drs/self-test/A6`: record it failing without them, failing with one or with a `failure`, passing with both, and failing on a new head that has none. Assert that the `main` ruleset requires `native-evidence`. The real contexts are first posted by the laptop run of A5 and A6 (FC-LAYOUT, #55). |
 
 
 The [[T-021]] selector uses NI's documented [channel-table context menu](https://www.ni.com/docs/en-US/bundle/diadem/page/contextmenu/objects/contextmenu_objects_imenupoint.htm) and [ActiveRow](https://www.ni.com/docs/en-US/bundle/diadem/page/scriptview/properties/view_property_activerow_itochanneltableint.htm). Highlighting a cell alone is not the activation gesture; no chart cursor needs to move.
@@ -84,32 +85,6 @@ The [[T-021]] selector uses NI's documented [channel-table context menu](https:/
    improvement. Link it to the relevant draft in
    [ecosystem #74](https://github.com/svelderrainruiz/ecosystem/issues/74);
    retest the changed step before promoting the draft to a release requirement.
-
-
-## Approval checks (regression)
-
-These checks compare outputs with reviewed baselines under [[ADR-0020]]. A1 to A4
-and A7 use host-free synthetic fixtures; native A5 and A6 use authorized real data.
-They supplement, not replace, acceptance tests or change requirement status.
-A1, A2 and A4 are the Node harness (#39); A3 is FC-INDEX (#38); A5 and A6
-come from the laptop layout work. The latter checks are planned, not CI tests.
-
-| ID and baseline name | Output | Requirements guarded | Where it runs |
-| --- | --- | --- | --- |
-| A1 `convert-<case>.approved.json` | Each synthetic run in `test/convert.test.mjs`: `run.tdms` read back as canonical JSON, including file, group and channel properties, types, lengths and values. | [[DRS-REQ-005]], [[DRS-REQ-007]], [[DRS-REQ-010]], [[DRS-REQ-011]], [[DRS-REQ-012]], [[DRS-REQ-013]] | Node, CI (#39) |
-| A2 `requirements-public.approved.json`, `requirements-local-private-unread.approved.json` | Both synthetic requirement fixtures' `requirements.tdms`, read back as canonical JSON with properties, types, lengths and values. | [[DRS-REQ-020]] | Node, CI (#39) |
-| A3 `frames-correlation-<case>.approved.json` | Correlation channels and `interval_median_s` of each synthetic FC-INDEX case, read back from `run.tdms` as canonical JSON. | [[DRS-REQ-023]] | Node, CI (#38) |
-| A4 `cli-drs-convert-*.approved.txt`, `cli-drs-requirements-*.approved.txt` | Each CLI's usage, one success summary and one line per refusal code reachable by the tests, with paths replaced by placeholders. | [[DRS-REQ-005]], [[DRS-REQ-008]], [[DRS-REQ-009]], [[DRS-REQ-014]], [[DRS-REQ-020]] | Node, CI (#39) |
-| A5 `diadem-*.approved.json` on the laptop | Authorized real run's VIEW and REPORT state as JSON: sheets, areas, channels, cursor instant, `ShownRow`, E1 list and report fields. | [[DRS-REQ-015]], [[DRS-REQ-023]] | DIAdem laptop (layout work) |
-| A6 screenshot baselines on the laptop | Screenshots of VIEW and the E5 report page for the authorized real run, compared with operator-approved screenshots. | [[DRS-REQ-015]], [[DRS-REQ-023]] | DIAdem laptop (layout and acceptance work) |
-| A7 `agent-stub-transcript.approved.json` | E7 command transcript from `test/agent-approvals.test.mjs`: every command/step kind, exit code, cause and redacted JSON. `test/agent.test.mjs` and `test/agent-stdio.test.mjs` add known-answer, HMAC/leak, I/O/boundary and shared CLI/MCP checks. Stub JSON reports are not rendered NI REPORTs; see `docs/agent-api.md` for the exact baseline addition. | [[DRS-REQ-023]] | Node, CI (FC-AGENT-API, #44); no laptop acceptance claim |
-
-Host-free JSON and text baselines are under `test/approvals/`; both A5 and A6
-stay on the laptop outside the repository. A5 may export only its verdict and
-tested code commit; A6 may additionally report size and pixel difference.
-No real-derived baseline is committed ([[DRS-REQ-016]], [[ADR-0015]]). Release CI must
-reject missing, failing or wrong-commit native evidence (#49); a passing Node
-test is not a substitute.
 
 ---
 

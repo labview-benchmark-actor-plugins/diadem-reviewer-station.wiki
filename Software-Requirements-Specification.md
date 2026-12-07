@@ -20,12 +20,13 @@ member meets
 [[ADR-0001]]). [[DRS-REQ-005]] to [[DRS-REQ-016]] hold what the design pass fixes
 ([[ADR-0002]] to [[ADR-0015]]). [[DRS-REQ-018]] to [[DRS-REQ-023]] hold the station's part of the
 ecosystem's DIAdem adoption, under the operator's grant G25 ([[ADR-0017]],
-[[ADR-0018]], [[ADR-0019]]). DRS-REQ-017 is reserved by
+[[ADR-0018]], [[ADR-0019]]). [[DRS-REQ-025]] holds the release gate for the evidence that
+only the DIAdem laptop can produce ([[ADR-0022]]). DRS-REQ-017 is reserved by
 [#28](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/28).
 
 ---
 
-Each requirement has its own page (22 requirements):
+Each requirement has its own page (23 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
@@ -44,11 +45,12 @@ Each requirement has its own page (22 requirements):
 - [[DRS-REQ-015]]: Frame at the cursor (Partial)
 - [[DRS-REQ-016]]: No capture data in the repository (Implemented)
 - [[DRS-REQ-018]]: Entry from LBA (Partial)
-- [[DRS-REQ-019]]: Supported DIAdem releases (Partial)
+- [[DRS-REQ-019]]: Supported DIAdem releases (Implemented)
 - [[DRS-REQ-020]]: Ecosystem requirements snapshot to TDMS (Implemented)
 - [[DRS-REQ-021]]: Ecosystem Review layout (Partial)
 - [[DRS-REQ-022]]: Snapshot entry from LBA (Partial)
 - [[DRS-REQ-023]]: Frame correlator (Planned)
+- [[DRS-REQ-025]]: Native evidence release gate (Partial)
 
 ---
 

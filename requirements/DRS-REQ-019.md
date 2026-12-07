@@ -32,4 +32,4 @@ diadem-support.json; diadem-support.schema.json; src/diadem-support.mjs; tools/d
 
 ## RTM Status
 
-Partial
+Implemented
