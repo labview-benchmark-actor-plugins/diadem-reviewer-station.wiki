@@ -6,7 +6,7 @@ Accepted
 
 ## Statement
 
-The converter shall refuse a run whose `NITraces` folder holds two files of one trace kind, a DETT `.txt` export without its `.det` or not matching it event for event, or a `.det` over the reader limits of [[ADR-0003]].
+The converter shall refuse a run whose `NITraces` folder holds duplicate `.det`, `.txt`, `.nitrace` or `.csv` files, a DETT `.txt` paired with a `.det` that does not match it event for event, or a `.det` over the reader limits of [[ADR-0003]].
 
 ## Rationale
 
@@ -14,7 +14,7 @@ The `.det` holds the reference clock and the text export the VI names, joined ro
 
 ## Acceptance Criteria
 
-1. A folder with two `.det`, `.txt`, `.nitrace`, `.xml` or `.csv` files, or a `.txt` without a `.det`, is refused, naming the files.
+1. A folder with duplicate `.det`, `.txt`, `.nitrace` or `.csv` files is refused, naming the files. A text-only `.txt` and a split XML set are governed by [[DRS-REQ-029]].
 2. A pair is refused, naming the first bad row, when the counts differ, a row's number is not its position, or a row's time, after the UTC offset, is more than 1 µs from its event's.
 3. A matching pair fills `VI`, `Event` and `Details` of `DettEvents` row for row.
 4. A `.det` alone is converted with empty text channels; `absent_inputs` names the `.txt`.

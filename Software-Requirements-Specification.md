@@ -20,16 +20,17 @@ member meets
 [[ADR-0001]]). [[DRS-REQ-005]] to [[DRS-REQ-016]] hold what the design pass fixes
 ([[ADR-0002]] to [[ADR-0015]]). [[DRS-REQ-018]] to [[DRS-REQ-023]] hold the station's part of the
 ecosystem's DIAdem adoption, under the operator's grant G25 ([[ADR-0017]],
-[[ADR-0018]], [[ADR-0019]]). [[DRS-REQ-024]] checks a run's manually recorded traces
-before LBA opens the run in DIAdem
+[[ADR-0018]], [[ADR-0019]]). [[DRS-REQ-024]] checks a run's copied traces before LBA opens
+the run in DIAdem
 ([#73](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/73),
-[[ADR-0014]]). [[DRS-REQ-025]] holds the release gate for the evidence that
+[[ADR-0014]]). [[DRS-REQ-029]] defines LBA 3.1.0's text-only DETT and split XML
+collection contract ([[ADR-0024]]). [[DRS-REQ-025]] holds the release gate for the evidence that
 only the DIAdem laptop can produce ([[ADR-0022]]). DRS-REQ-017 is reserved by
 [#28](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/28).
 
 ---
 
-Each requirement has its own page (24 requirements):
+Each requirement has its own page (25 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
@@ -55,6 +56,7 @@ Each requirement has its own page (24 requirements):
 - [[DRS-REQ-023]]: Frame correlator (Partial)
 - [[DRS-REQ-024]]: Trace check before DIAdem (Partial)
 - [[DRS-REQ-025]]: Native evidence release gate (Implemented)
+- [[DRS-REQ-029]]: Text-only DETT and split NI I/O Trace exports (Partial)
 
 ---
 

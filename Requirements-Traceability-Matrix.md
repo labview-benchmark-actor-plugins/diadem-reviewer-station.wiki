@@ -30,6 +30,7 @@ Related: [[Software-Requirements-Specification]], [[Home]].
 | [[DRS-REQ-023]] | Frame correlator | Partial | [[T-023]] |
 | [[DRS-REQ-024]] | Trace check before DIAdem | Partial | [[T-024]] |
 | [[DRS-REQ-025]] | Native evidence release gate | Implemented | [[T-025]] |
+| [[DRS-REQ-029]] | Text-only DETT and split NI I/O Trace exports | Partial | [[T-029]] |
 
 ---
 
