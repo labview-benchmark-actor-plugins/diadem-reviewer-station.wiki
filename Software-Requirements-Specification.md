@@ -30,7 +30,7 @@ only the DIAdem laptop can produce ([[ADR-0022]]). DRS-REQ-017 is reserved by
 
 ---
 
-Each requirement has its own page (25 requirements):
+Each requirement has its own page (26 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
@@ -56,6 +56,7 @@ Each requirement has its own page (25 requirements):
 - [[DRS-REQ-023]]: Frame correlator (Partial)
 - [[DRS-REQ-024]]: Trace check before DIAdem (Partial)
 - [[DRS-REQ-025]]: Native evidence release gate (Implemented)
+- [[DRS-REQ-028]]: Linux runs without traces (Partial)
 - [[DRS-REQ-029]]: Text-only DETT and split NI I/O Trace exports (Partial)
 
 ---

@@ -201,7 +201,7 @@ The decisions are the ADR register ([[ADR-Index]]).
 | [[ADR-0011]] | [[DRS-REQ-012]] |
 | [[ADR-0012]] | [[DRS-REQ-005]] |
 | [[ADR-0013]] | [[DRS-REQ-006]], [[DRS-REQ-016]] |
-| [[ADR-0014]] | [[DRS-REQ-009]], [[DRS-REQ-013]], [[DRS-REQ-024]], [[DRS-REQ-029]] |
+| [[ADR-0014]] | [[DRS-REQ-009]], [[DRS-REQ-013]], [[DRS-REQ-024]], [[DRS-REQ-028]], [[DRS-REQ-029]] |
 | [[ADR-0015]] | [[DRS-REQ-016]] |
 | [[ADR-0016]] | none (scope) |
 | [[ADR-0024]] | [[DRS-REQ-009]], [[DRS-REQ-024]], [[DRS-REQ-029]] |

@@ -15,7 +15,7 @@ DETT and NI I/O Trace are recorded by hand, and LBA guides the developer to save
 ## Acceptance Criteria
 
 1. Each trace refusal of `convertRun` on a synthetic run gives a `fail` finding whose `reason` is the refusal's code, including traces that span too long a time for the `Uniform` group ([[DRS-REQ-011]]). A run whose `Uniform` group is refused for its own resource samples gives no trace finding.
-2. Each synthetic run that `convertRun` accepts, with its traces within the capture, gives `pass` or `warn`: `warn` for a `.det` without its `.txt`, a `.nitrace` without an export and a run with no trace files. The result is a `drs-trace-check@1` object with the fields of the first table below, aggregates only: no path, file name, file content or event text.
+2. Each synthetic run that `convertRun` accepts, with its traces within the capture, gives `pass` or `warn`: `warn` for a `.det` without its `.txt`, a `.nitrace` without an export and a run with no trace files, except a confirmed Linux capture ([[DRS-REQ-028]]). The result is a `drs-trace-check@1` object with the fields of the first table below, aggregates only: no path, file name, file content or event text.
 3. A DETT pair whose UTC offset differs from the expected offset modulo 24 hours gives `fail`, with `reason` `utc-offset-mismatch`. A capture offset must equal the expected offset exactly. The expected offset validates evidence; it cannot supply missing dating metadata or clear a converter refusal.
 4. A trace with no events or calls, or whose span does not overlap the capture's, gives `fail`. A trace that extends more than 2 s ([[ADR-0014]], amendment 1) before the capture start or after its stop gives `warn`; one within 2 s gives no finding. An NI I/O Trace export of exactly 1000 calls, NI I/O Trace's default Call history depth (NI I/O Trace help, Capture Options), whose first call is more than 2 s after the capture start gives `warn` with the id `iotrace-history-depth`, because the calls before it were probably dropped; another count, or a first call within 2 s, gives no such finding.
 5. `tools/check-traces.ps1 -RunFolder <run> [-ExpectUtcOffset <+hh:mm>]` follows the argument rules of `tools/open-review.ps1`, takes no station root and neither detects nor contacts DIAdem. With a DIAdem stub whose detection would fail the case, the run folder's tree digest is unchanged and nothing is written anywhere, whatever the outcome.
@@ -43,7 +43,7 @@ in the second table, are those of [[DRS-REQ-018]]'s table that apply:
 
 LBA blocks the review on `fail`, asks the developer to confirm on `warn`, and opens the review without asking on
 `pass`, or when the verdict is `warn` and `no-traces` is the only finding. The check gives `no-traces` only when
-`NITraces` is absent or was listed without a trace file, and never beside a `fail` finding.
+`NITraces` is absent or was listed without a trace file, the capture is not confirmed Linux, and never beside a `fail` finding.
 PowerShell's `-File` splits a negative offset such as `-05:00` into two arguments, so the entry joins them again;
 `-ExpectUtcOffset:-05:00` arrives whole.
 
