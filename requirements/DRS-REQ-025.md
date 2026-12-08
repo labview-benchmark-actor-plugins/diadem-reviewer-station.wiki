@@ -35,4 +35,4 @@ tools/native-evidence.mjs; tools/native-evidence-gate.mjs; tools/png.mjs; tools/
 
 ## RTM Status
 
-Partial
+Implemented

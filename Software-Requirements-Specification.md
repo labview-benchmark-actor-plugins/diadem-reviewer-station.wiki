@@ -54,7 +54,7 @@ Each requirement has its own page (24 requirements):
 - [[DRS-REQ-022]]: Snapshot entry from LBA (Partial)
 - [[DRS-REQ-023]]: Frame correlator (Partial)
 - [[DRS-REQ-024]]: Trace check before DIAdem (Partial)
-- [[DRS-REQ-025]]: Native evidence release gate (Partial)
+- [[DRS-REQ-025]]: Native evidence release gate (Implemented)
 
 ---
 
