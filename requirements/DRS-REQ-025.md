@@ -31,7 +31,7 @@ Test ([[T-025]]).
 
 ## CodeRef
 
-tools/native-evidence.mjs; tools/native-evidence-gate.mjs; tools/png.mjs; tools/package_release.py; .github/workflows/native-evidence.yml; .github/workflows/native-evidence-self-test.yml; test/native-evidence.test.mjs; test/native-evidence-gate.test.mjs; test/helpers/png.mjs; tests/test_package_release.py; docs/architecture/adr/ADR-0022-native-evidence-as-same-commit-statuses.md
+tools/native-evidence.mjs; tools/native-evidence-gate.mjs; tools/png.mjs; tools/package_release.py; .github/workflows/native-evidence.yml; .github/workflows/native-evidence-self-test.yml; test/native-evidence.test.mjs; test/native-evidence-gate.test.mjs; test/helpers/png.mjs; tests/test_package_release.py; tools/native-evidence-produce.ps1; tools/native-evidence-produce.mjs; diadem/evidence.vbs; test/native-evidence-produce.test.mjs; test/review-evidence.wsf; docs/architecture/adr/ADR-0022-native-evidence-as-same-commit-statuses.md
 
 ## RTM Status
 
