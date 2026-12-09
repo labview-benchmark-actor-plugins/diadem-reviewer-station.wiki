@@ -27,7 +27,7 @@ stderr is one line, `<cause>. <fix hint>`.
 | 0 | Opened: DIAdem reported the layout built. |
 | 1 | The station cannot run: Node.js 24 or later is not on `PATH`, a station file is missing (such as `diadem/launch.vbs`, `diadem/review.vbs` or `tools/diadem-registration.ps1`; refused before anything is written or DIAdem is contacted), `diadem-support.json` is invalid, or an unexpected error. |
 | 2 | Bad arguments, including a run folder that is not on a local drive (a UNC or device path). Nothing is written and DIAdem is not contacted. |
-| 3 | A refused station root: equal to or inside an LBA run folder, or not a folder. Nothing is written. |
+| 3 | A refused station root: equal to or inside an LBA run folder or a `NITraces` folder ([[DRS-REQ-014]]), or not a folder. Nothing is written. |
 | 4 | A failed conversion (for [[DRS-REQ-022]], a refused snapshot; for E4's `-CompareRunFolder`, a run without the anchor or with two markers matching it, [[ADR-0019]] decision 7). DIAdem is not contacted. |
 | 5 | No supported 64-bit DIAdem: none is registered, or `diadem-support.json` does not list the registered release for 64-bit ([[DRS-REQ-019]]). Nothing is written and DIAdem is not contacted. |
 | 6 | DIAdem automation not registered: the registration metadata cannot be read or is invalid, `DIAdem.ToCommand` has no class, or the PowerShell host is 32-bit. |

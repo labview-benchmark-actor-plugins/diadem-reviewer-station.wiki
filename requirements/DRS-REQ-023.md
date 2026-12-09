@@ -20,6 +20,7 @@ The operator's acceptance test for the DIAdem adoption (grant G25) is a DIAdem-b
 4. The `Frames` group holds the correlation channels of [[ADR-0019]], decision 3. For the synthetic run, each value equals its known answer, and a run without a trace gives the values [[ADR-0019]] names for that case.
 5. The median and maximum delay from a cursor step to the new picture, with E1's text shown, are recorded over 100 steps (E6).
 6. In the operator's acceptance run, on one real LabVIEW-launch capture opened from LBA 3.0.0 ([[DRS-REQ-018]]), each of P1 to E7 has a verdict. For E7, Copilot CLI on the laptop answers the fixed task list in #35 using only E7; the redaction check runs on its transcript. Only the verdicts, the timings and the notes are recorded, with no run data ([[DRS-REQ-016]]).
+7. Before a report creates its output folder, it validates the report path against the station and trace-inbox boundaries. A dangling multi-link `NITraces` chain to an absent `reports` folder is refused without creating that folder.
 
 ## Verification
 
