@@ -25,12 +25,13 @@ the run in DIAdem
 ([#73](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/73),
 [[ADR-0014]]). [[DRS-REQ-029]] defines LBA 3.1.0's text-only DETT and split XML
 collection contract ([[ADR-0024]]). [[DRS-REQ-025]] holds the release gate for the evidence that
-only the DIAdem laptop can produce ([[ADR-0022]]). DRS-REQ-017 is reserved by
+only the DIAdem laptop can produce ([[ADR-0022]]). [[DRS-REQ-027]] defines read-only
+finding drafts for LBA's preview and filing flow ([[ADR-0023]]). DRS-REQ-017 is reserved by
 [#28](https://github.com/labview-benchmark-actor-plugins/diadem-reviewer-station/issues/28).
 
 ---
 
-Each requirement has its own page (26 requirements):
+Each requirement has its own page (27 requirements):
 
 - [[DRS-REQ-001]]: Consumer kit pin (Implemented)
 - [[DRS-REQ-002]]: Generated wiki (Implemented)
@@ -56,6 +57,7 @@ Each requirement has its own page (26 requirements):
 - [[DRS-REQ-023]]: Frame correlator (Partial)
 - [[DRS-REQ-024]]: Trace check before DIAdem (Partial)
 - [[DRS-REQ-025]]: Native evidence release gate (Implemented)
+- [[DRS-REQ-027]]: Read-only finding drafts for LBA (Partial)
 - [[DRS-REQ-028]]: Linux runs without traces (Partial)
 - [[DRS-REQ-029]]: Text-only DETT and split NI I/O Trace exports (Partial)
 

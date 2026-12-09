@@ -1,175 +1,19 @@
-# diadem-reviewer-station — Test Plan (part 6 of 7)
+# diadem-reviewer-station — Test Plan (part 6 of 8)
 
-### [[T-015]] operator trial
+| ID | Requirement | Level | Approach |
+| --- | --- | --- | --- |
+| [[T-027]] | [[DRS-REQ-027]] | Unit, synthetic | Run `test/draft-findings.test.mjs` on synthetic-only fixtures. Verify required and optional arguments, the station-root safety guard, run UUID basename, and exact artifact lookup under the explicit station root. A TDMS whose `lba_run_dir` names another folder must still draft successfully from the explicit run folder and station root, because that property is never used. These genuinely inconsistent artifacts must refuse with code 4 without revealing paths: a missing `run.tdms`; a TDMS root `drs_schema`, `lba_run` or `t0_unix_ms` that disagrees with the run; a missing `source_digest` or one of other inputs; a capture sample, `capture.json` field or trace file changed, and a trace file added or removed, after conversion; malformed converted data; a missing or invalid sidecar when marker rows exist; sidecar/TDMS marker mismatch; and `run.tdms` or the sidecar replaced, each alone or both after a reconversion, during the trace check, while rewriting them with the same bytes still drafts. A named pipe in place of `resources.jsonl` is fingerprinted as not-a-file, refused by the converter and by the command, and never opened, in a child process bounded by a timeout (POSIX; skipped where `mkfifo` is unavailable). In the same bounded child, a named pipe swapped in right after its check for `run.tdms` or the sidecar (after the `lstat` before each is read) or for `capture.json` (before the command reads it, and after the trace check's `stat`) is refused with code 4, or `bad-input` from `checkTraces`, not waited on. A conversion during which an input changes once its staging file is open refuses with `source-changed`, leaving the previous `run.tdms` byte-identical and no staging file, and converting again then drafts. The station-root check follows that input check: a run marker that appears in the station's run folder while the inputs are hashed again refuses with `root-in-run`, leaving the previous `run.tdms` byte-identical. A sidecar reordered once the command has read it, and restored when the trace check starts, still drafts each `station-marker:<index>` from the bytes read. A `.det` over `--dett-max-mib` is refused by its size with no open or read of it, counted by spying on `node:fs/promises`, while the same file within the limit is read. With `ioTraceExportSource` limited to 32 bytes, conversion refuses the XML export with `limit-input` and no open or read of it; a source that declares `readLimits` but does not refuse a file listed over them is invoked once and one staging file is opened, then refused with `limit-input` with no rename, leaving `run.tdms` byte-identical and no staging file; an invalid DETT record limit, verification budget or `readLimits`, and a `.det` over `--dett-max-mib` for a DETT source that declares no `readLimits`, are refused before any trace file is opened. With a 64 KiB CSV shadowed by the XML export and a 64 KiB notes file in `NITraces`, a conversion whose rename fails three times reads each exactly twice (131,072 bytes) and so does a draft; a 64 KiB budget refuses the conversion with `limit-digest` (previous `run.tdms` byte-identical, no staging file) and the draft with code 5, reading none of the run's files; a file that grows by one byte as it is opened, under a budget of exactly the files' bytes, refuses the draft with code 5, not by comparing part of a digest; the draft entry ignores a budget in its request. With two NI I/O Trace XML exports whose limit is 16 bytes above their listed sizes together, each grown by 16 bytes once listed, so each part fits what is left of the limit when listed but not both, conversion refuses with `limit-input` having hashed at most the limit plus one probe byte of XML, leaving `run.tdms` byte-identical and no staging file. A `.det` for a DETT source that declares no `readLimits`, at its `--dett-max-mib` when listed and one byte longer once the first digest pass opens it, refuses the conversion with `limit-input` with the source invoked zero times, no staging file opened and `run.tdms` byte-identical, while the unchanged file converts with one invocation. In child processes (`test/helpers/limit-inventory.mjs`), every exported entry that takes a byte, record, row or MiB limit, a budget or DETT options (`readBounded`, `readTextExport`, `readDettText`, `parseDettText`, `ioTraceExportSource`, `dettLimits`, `dettOptions`, `readDett`, `readDettFile`, `detFileDettSource`, `sourceDigestBudget`, `runSourceDigest`, `inspectTraces`, `traceUniformLimit`, `convertRun` with its DETT, uniform and digest options and its sources' `readLimits`, `uniformGrid`, `uniformGroup`, `checkTraces`, `traceCheckDetails`, `draftFindings` and the options of `drs-convert`, the trace entries also with an injected DETT source) is called with fractional, NaN, Infinity, negative and, where invalid, zero values (MiB values also under one byte and too large to count exactly), in each form an options property can take (own, a getter on a class prototype, inherited from a plain object, non-enumerable, and a getter that gives a valid value once and an invalid one afterwards), and must refuse each with a `RangeError` (`drs-convert` with exit code 2) with no file-system call, counted over every function of `node:fs` (synchronous, callback and stream), `node:fs/promises` and a `FileHandle` (its prototype's methods and its own `close`), each getter read once; each valid edge (a per-kind cap of 0, `maxRows` 0, an exact-size limit, one byte) gives exactly its stated result, refusal code (such as `limit-input` or `bad-header`) or exit code, so a `TypeError` or an unrelated refusal fails it. A 1-byte `--dett-max-mib` from a class getter is read once and refuses `readDettFile`'s 64-byte `.det` with `limit-input` after only a `stat`, and NaN from it is refused with no file-system call; the limits an injected DETT decoder is given are frozen. `drs-convert` refuses `--dett-max-records` `1.0000000000000001`, `9007199254740991.1`, `1.5` and `9007199254740992` with exit code 2 and accepts `1`, `1.0` and `9007199254740991`; `wholeBytes(-1, 'value', -1)` and any other minimum than 0 or 1 is refused with a `RangeError`. A limits object changed after the call starts, or whose getter gives a valid limit once and another afterwards, changes nothing read: `runSourceDigest` under an XML cap of 0 still reads no XML and gives the capped digest, reading the getter once, and `convertRun`, `inspectTraces`, `detFileDettSource` and `checkTraces` still read a junk `.det` under the first `--dett-max-mib` (bad header) rather than refusing it by a later, smaller one. A draft reads `run.tdms` into one buffer and streams its final hash; a `run.tdms` one byte longer by the end refuses with code 4 without being opened again. Converting and drafting through a Windows path that gives the run folder in other case names the run as listed, and on a case-sensitive file system two runs whose names differ only in case stay apart. Assert marker-index locators work with absent or arbitrary IDs, and exact capture step-result markers populate step and NI test IDs while instants 1 ns away do not, with the marker displaced and with the trace event displaced before conversion; a `.det` trace at +2 s, +3.0000000001 s and +4 s keeps both exact ends, so its `dett-no-overlap` draft at +2 s keeps the step IDs, while an inexact stamp in an end's own microsecond leaves that end alone without an exact instant; with several step markers at one instant the first recognized one gives the IDs, and the capture markers are read as often for 800 timing-gap drafts as for one; timing ordinals use serialized group/channel order and the earlier sample index, with a strict `> 2 x median` boundary, distinct sub-millisecond pair, a gap across NaN samples that retains the earlier sampled row index, and timing gaps in int64 channels decoded as BigInt; trace findings retain their rule/subject locator and `pass` creates none. A trace-check body is its rule ID and level, then the constant reason and corrective hint of `TRACE_FINDING_TEXT`: the table has exactly one entry for each rule ID and reason code in `TRACE_CHECK_RULES`, against which `test/trace-check.test.mjs` checks every finding it produces, each a single constant sentence within the schema's body limit; a local-time NI I/O Trace export without a capture UTC offset drafts `iotrace-export` `fail` with its reason and hint; and under `test/helpers/trace-check-sentinel-hook.mjs`, sentinel strings in trace file names and in each finding's message, fix and an unknown reason code appear nowhere in the drafts, while an unknown rule ID or reason code (`constructor` included) gets the constant fallback, with `check-traces` through the same hook showing the seeded text as a positive control. Validate each draft against the JSON Schema, compare all shared fingerprint vectors, assert marker drafts are not preselected and timing/trace drafts are, and check safe targets/evidence/privacy; a LabVIEW version padded past the schema's 120 characters is normalized or omitted, and a single-space version is kept. Through the PowerShell and Node entries assert one ASCII JSON line on success and sanitized one-line stderr/no stdout on refusal; a missing imported module, or a missing `tools/drs-entry.mjs`, in a copied station must produce a fixed path-free refusal, also when the request is longer than the pipe's buffer, so that Node.js exits while PowerShell is still writing it. `tests/test_package_release.py` unpacks the release archive and asserts that it holds `tools/draft-findings.ps1`, `src/draft-findings.mjs`, `src/drs-findings-draft.schema.json` and every file they load, found from the sources rather than the build manifest, and that the unpacked station drafts findings. Hash all fixture files before and after. Run the command's Node.js process, directly and through the PowerShell entry, under `test/helpers/side-effect-guard.mjs`, which denies and records file-system writes (including the mutating methods of a file handle opened for reading, such as `chmod`, `chown` and `utimes`) and network use, and assert no violation; negative controls show that the guard catches a transient write and a permission change through a read-only file handle, both of which the tree digest misses, and loopback HTTP and `fetch` requests that otherwise reach a listening server. Assert no DIAdem invocation. Synthetic tests do not establish native acceptance. |
+| [[T-029]] | [[DRS-REQ-029]] | Unit | In `test/nitraces.test.mjs`, exercise text-only seven-column DETT with capture-start offset, zero-based row-number validation, first-bad-row precedence, text fields and thread IDs retained, binary-only properties absent, and malformed, over-limit, missing-offset and ambiguous-span refusals. Refuse text-only midnight-origin rows on a capture starting at 00:00:01 even with capture/explicit offsets; assert shared checker refusal, undated rows, the inclusive 1 µs midnight tolerance and unchanged paired dating. Verify offset ranges, both-or-neither metadata presence, exact explicit/capture agreement, modulo pair agreement, missing legacy metadata fallback, and refusal when start/stop offsets differ even by 24 hours. An expected-only checker offset must not mask conversion refusals. Exercise a base-only XML, a ten-part contiguous family, numeric ordering, midnight dating, repeated boundary calls, and an XML member with 130,000 calls (no JavaScript argument-limit failure). Refuse an orphan, missing base, gap, competing family, malformed part and the default aggregate limit at 1 byte over 256 MiB; verify CSV fallback only with no XML set. Assert checker parity, capture-derived offsets and unchanged run digests; preserve legacy checker behavior in `test/trace-check.test.mjs` and `test/check-traces.test.mjs`. Verify text-only run-close anchor refusal and, with Windows stand-ins in `test/review-report.test.mjs`, visible DETT captions/report rows and the stub's report-density limit despite the missing binary input. For decimal-comma XML times (#106), convert and check a comma single XML and a comma base-plus-two-part set with repeated boundary calls exactly as their period forms, with identical nanoseconds for 1–9 fractional digits; refuse malformed comma forms (`bad-export`), mixed separators in one file (`bad-export`), including a numbered part that mixes them after a period base (`bad-export` naming that part, in the converter and in the checker's observed refusal), and across a split set whose files each use one (`split-traces`), and still refuse a DETT text row with a comma (`relative-time`) and a comma CSV start time (`bad-export`). These are synthetic/host-free checks, not native acceptance. |
+| [[T-028]] | [[DRS-REQ-028]] | Unit, and laptop | In `test/trace-check.test.mjs`, convert and check synthetic Linux runs with absent and empty `NITraces`: both origin fields must agree on `LINUX` and absence gives no finding. Windows, missing, unknown and conflicting fields retain their warning, even with another OS label saying Linux. Add foreign absolute metadata paths to a no-trace run with a capture-recorded UTC offset and assert conversion output byte-identical apart from the `source_digest` root property, which must change with `capture.json`, and an unchanged source tree. Linux runs with an unexported `.nitrace` or malformed XML retain their normal warning or failure. Separately copy a real Linux workstation capture to the laptop and verify conversion and DIAdem review; publish permitted aggregates only. Native acceptance remains pending. |
 
-1. Convert the authorized finished capture with `drs-convert <runFolder>
-   --station-root <dir>`, outside the original capture. From the repository root
-   in a laptop PowerShell, run `.\tools\open-review.ps1 -Tdms <converted run.tdms>`,
-   the developer route of the station's entry; it checks the DIAdem release against
-   `diadem-support.json` before DIAdem contact, as the LBA route does.
-   Missing or blank `-Tdms` is refused before generation or DIAdem contact.
-   If DIAdem is already open, use `-UseOpenDIAdem` only when
-   you intend to switch to the review sheet and there are no loaded channels
-   (NI's `EXAMPLE` data shown at DIAdem start counts). Proceed only when it prints
-   `DRS Review opened`; any other ending, or a DIAdem error dialog, is a launch
-   failure. A launch failure exits with a code from the table under [[DRS-REQ-018]] and
-   one line of cause and fix hint. A run whose header is refused (not a DRS run, or its capture folder
-   is missing) is never loaded; a failure after loading removes the groups, root
-   properties and `DRS Review` sheet that the attempt added and restores prior
-   root-property values and the previous VIEW cursor callback list, including
-   failures after event registration. NI documents
-   [`OnCursorChanged`](https://www.ni.com/docs/en-US/bundle/diadem/page/scriptview/events/view_events_cursorchanged.htm)
-   as a read/write string property. An incomplete rollback is reported with the original
-   failure: stop and inspect it rather than retrying blindly. To measure launch time, use
-   `Measure-Command { .\tools\open-review.ps1 -Tdms <converted run.tdms> }`
-   (with the same switch if appropriate). This is VIEW setup time, **not**
-   a Benchmark Actor capture time.
 
-   For retests after editing registered user commands, establish that the new
-   code is loaded; a file edit alone is not proof. NI documents
-   [`ScriptCmdReset`](https://www.ni.com/docs/en-US/bundle/diadem/page/comoff/scriptcmdreset.htm)
-   as an end-of-script restart that reinitializes all script-global variables
-   and user commands and deletes variables created with `GlobalDim`. Use it
-   only with explicit operator permission covering that script-engine state.
-   Permission to reset DRS-owned Data Portal groups does not cover this wider
-   effect. The launcher does not reset the engine automatically.
+[[T-029]] also checks explicit/capture offset agreement on runs with no traces and
+with binary-only DETT: a mismatch refuses conversion and fails checking, while
+matching offsets and legacy missing metadata preserve behavior. Start/stop
+offset transitions alone must not refuse these runs without local-time traces.
 
-2. If the verified real review is already open, **do not relaunch**. Do not run
-   `check-synthetic.vbs` or generate invented input for this trial.
-   In **DRS Review**, move the free crosshair in any populated plot. The resource,
-   disk, GPU, DETT, VISA and marker plots share seconds from the run start. Use
-   `DrsZoomAll` in SCRIPT with bounds derived from the actual frame times to
-   zoom all six together. Compare the visible graphic, caption and event table
-   with the original recorded images and channel values:
 
-   | Cursor position | Expected graphic and caption |
-   | --- | --- |
-   | Before the first written frame | No picture; the first written frame is still ahead. |
-   | At a written frame's recorded instant | The latest written frame at that instant; zero cursor distance. |
-   | Between two distinct written instants, nearer the later one | The earlier causal picture remains; the nearer frame is still in the future. |
-   | At an actual unwritten packet | The preceding written picture remains; the caption identifies the unwritten nearest packet. |
-   | After the last packet | The last written picture remains; the caption identifies the past-end position. |
-
-   If the capture contains no unwritten packet, report that check as **not
-   exercised**, not passed. Do not inject a packet, remove a real image or
-   relabel another condition to fill the case. The replay can establish the
-   applicable cases without completing full [[T-015]].
-3. Set all plot bounds to the full recorded span with `DrsZoomAll`, then in
-   SCRIPT run `Call DrsTimeCursorSteps()`. It alternates between the first and
-   last written frames for 100 steps and measures from setting X through the
-   callback and `View.Refresh()` (DIAdem stopwatch 49), and reports the median
-   and maximum in ms in the DIAdem logfile. This is not a monitor scan-out
-   measurement. Missing callbacks or missing PNGs are failures, not samples.
-   Offline, `cscript //nologo test\review-cursor.wsf` checks the **same** cursor
-   row selection but does not verify rendering or performance.
-   For E6 ([[T-023]], #48), with E1 shown, open the review and, before any step or
-   cursor move, run
-   `Call ScriptStart("<station>\diadem\time-steps.vbs", "DrsTimeMenuSteps")`,
-   which also leaves its report in the global variable `DrsTimeStepsReport`; it
-   refuses a review already stepped, or with its cursor moved, even back. Its
-   first sample is the review's first step after it opened, a frame step from
-   where the open left the cursor, reported apart; nothing is read or listed
-   before it, and caches are not warmed. It then takes 20 steps of each event
-   kind from the first written frame: marker, gap, DETT through the run's
-   rarest event type and VI at two or more times, and VISA through calls slower
-   than the run's 95th percentile duration (reading the run for these filters
-   is timed apart, and the report names them by type, count and threshold, with
-   no VI name or path). Frame steps then fill the 100 steps that moved the
-   cursor. Only a step that finds no row turns the direction. Each kind's first
-   step includes making its list of rows, once per review open and filter, and
-   is reported apart. A step to a row tied with the cursor's time leaves the
-   cursor where it is, and a step at a boundary finds no row: both are
-   reported apart, as stationary and boundary steps, and are not E6 samples.
-   The moves that showed another frame, a new picture, are also reported
-   apart. A kind with fewer than two distinct times to go to has no E6
-   samples; 20 of its boundary steps are timed instead, so a step that searches
-   its whole list and finds nothing is timed. Each kind's start puts the cursor
-   at the first written frame and redraws VIEW whole, untimed, and processes
-   the message queue before its first sample starts. Each step is its own call
-   into the review's user commands, as from the context menu, and each sample
-   runs from the step until VIEW has drawn the cursor, picture and text box it
-   changed (`ProcessMessages`). A loop inside `review.vbs` would end its samples
-   before VIEW draws: on the laptop's real run it gave about 13 ms against
-   about 85 ms with the drawing (#77). It also times 20 callbacks without a
-   redraw, to separate the review's own work from VIEW's drawing, and returns
-   the cursor where the review opened it. It writes, overall and per kind, the
-   count, median and maximum in ms of the moves, the moves to a new picture,
-   and the stationary and boundary steps, to the DIAdem logfile. The limit is a
-   median of at most 1000 ms and a maximum of at most 2000 ms; the operator
-   gives the verdict. A callback that did not finish at the cursor is a
-   failure, not a sample. Every sample counts toward the maximum, the first
-   included, whatever it waits for: a list being made, the disk that holds the
-   run waking up, or anything else. None is excluded. The review runs on the
-   run as it is stored, on the capture drive, with no power setting changed,
-   and the timing itself warms no cache: nothing is read or listed before the
-   first sample. Reads outside the review, such as a hash check of the run's
-   files, are recorded with their time. A second run starts the script at least
-   35 s after the review opened again, with no disk access meanwhile, so that
-   its first sample is the step after an idle wait. The native evidence names
-   the drive type and gives that idle-wake result. On the laptop, a USB disk
-   that had spun down after 30 s idle took about 3.3 to 3.5 s for its first
-   read, against 23 to 45 ms awake (#81).
-   E6 measured at
-   7ec59629ca1cb62365894d58cddd96e8c6ecfd276f60c5c52b4396016d753b91
-   on the laptop's real run, held on an external USB hard disk with a 30 s
-   Windows idle timeout (#81); verdict pending FC-AT (operator). Each run made
-   100 moves, 0 stationary steps and 23 boundary steps (max 2.8 ms).
-   - Run 1, cold, with the script started right after the review opened: median
-     71.9 ms, max 100.8 ms, and a first sample of 100.8 ms. The run's files had
-     been read 1 minute before run 1 started, for the hash check.
-   - Run 2, started 45 s after the review opened again: median 71.0 ms, max
-     1198.3 ms (one gap move; every other kind's max was at most 90.8 ms), and
-     a first sample after the idle wait of 69.1 ms. The run's files had been
-     read 2 minutes before run 2 started, for the hash check, so whether that
-     step read the disk is not established.
-   - Every kind's first step took at most 100.8 ms; for the marker, gap, DETT
-     and VISA kinds it includes making the list. Lists were made from 982
-     frames, 300 DETT events, 1,000 VISA calls and 0 markers, with every
-     channel that has rows, the VI included, read in one block.
-
-   | Kind | First step, run 1 / run 2 (ms) | Moves per run | Median over moves, run 1 / run 2 (ms) | Max over moves, run 1 / run 2 (ms) |
-   | --- | --- | --- | --- | --- |
-   | frame | 100.8 / 69.1 | 40 | 70.1 / 68.8 | 100.8 / 80.6 |
-   | marker | 0 markers: 20 boundary steps, first 1.2 / 1.3 ms, max 2.8 / 1.3 ms | 0 | none | none |
-   | gap (7 of 982 frames) | 78.9 / 67.2 | 20 | 71.7 / 70.0 | 78.9 / 1198.3 |
-   | DETT, type 25 and one VI (75 of 300 events) | 69.4 / 73.8 | 20 | 79.2 / 76.5 | 90.3 / 90.8 |
-   | VISA, slower than 11.5 ms (46 of 1,000 calls) | 75.4 / 75.7 | 20 | 75.1 / 72.6 | 85.7 / 76.6 |
-
-   The cause of the 1198.3 ms gap move is not established.
-
-   For E5 and P7 ([[T-023]], #55), with the review open, put the cursor on a
-   written frame and choose **Report at cursor** in the review's context menu,
-   then **Report clip between two markers...** with two markers of the run;
-   the E7 driver calls `DrsReportCursor` and `DrsReportClip` instead. Each
-   says where it saved the PDF under `<stationRoot>\run-<uuid>\reports\`, or
-   why it refused. Check that every page shows its picture, curve values and
-   E1 list, that the page count is one, or one per written frame between the
-   markers, and hash the run folder's files before and after: they must be
-   unchanged. Keep the PDFs on the laptop; they are candidates for the
-   operator's approval, not evidence to publish. Measured with FC-LAYOUT
-   slice B1's `diadem/report.vbs` on the laptop's real run (1,709 written frames, 2 LBA markers
-   6.753 s apart), verdict pending FC-AT (operator): the cursor report made 1
-   page in 1406 ms (0.6 MB), the clip 81 pages, one per written frame, in
-   119.0 s (about 1.47 s per page, 16.5 MB), every page with its picture; a
-   reversed pair was refused with `clip-order`; the run folder's 1,729 files
-   were unchanged. A first attempt exported its first page with `Append`
-   FALSE, which wrote no file: the cursor report was refused with
-   `report-failed` and the clip lacked its first page, so every page is now
-   exported with `Append` TRUE.
-4. Keep the finished-capture replay separate from the fresh Actor-to-picture
-   trial (#50). With explicit recording approval and no customer data or
-   secrets visible, start a genuine Benchmark Actor capture. Start the elapsed
-   measurement at Actor run start, convert and open that capture, and stop at
-   the first visually verified correct picture. If either endpoint cannot be
-   observed, record the step as blocked. Do not substitute replay, conversion,
-   launcher or cursor latency for this measurement.
-5. Record only verdict and aggregate timings for the run; never export paths,
-   screenshots, logs, capture IDs, traces or hardware names. Keep free-text
-   feedback local until sanitized. For each of **launch**, **SCRIPT**, **VIEW**,
-   and **Actor to VIEW**, record *unassisted / needed help / blocked* plus one
-   improvement. Link it to the relevant draft in
-   [ecosystem #74](https://github.com/svelderrainruiz/ecosystem/issues/74);
-   retest the changed step before promoting the draft to a release requirement.
+The [[T-021]] selector uses NI's documented [channel-table context menu](https://www.ni.com/docs/en-US/bundle/diadem/page/contextmenu/objects/contextmenu_objects_imenupoint.htm) and [ActiveRow](https://www.ni.com/docs/en-US/bundle/diadem/page/scriptview/properties/view_property_activerow_itochanneltableint.htm). Highlighting a cell alone is not the activation gesture; no chart cursor needs to move.
 
 ---
 
